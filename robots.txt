@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mjawadarif.github.io/Portfolio/sitemap.xml
