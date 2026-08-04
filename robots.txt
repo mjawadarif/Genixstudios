@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mjawadarif.github.io/Portfolio/sitemap.xml
+Sitemap: https://mjawadarif.github.io/Genixstudios/sitemap.xml
