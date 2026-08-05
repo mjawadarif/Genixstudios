@@ -1174,3 +1174,18 @@ a {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+.video-cover-card:hover .cover-thumb-img {
+    transform: scale(1.05);
+    filter: brightness(0.95);
+}
+
+.video-cover-card:hover .play-btn-circle {
+    transform: scale(1.12);
+    background-color: #FF7043;
+    box-shadow: 0 8px 25px rgba(255, 87, 34, 0.6);
+}
+
+.video-cover-card:hover .cover-overlay {
+    background: rgba(13, 22, 25, 0.2);
+}

@@ -268,31 +268,47 @@ document.addEventListener('DOMContentLoaded', () => {
             filterContainer.appendChild(btn);
         });
 
-        // Render Grid Function
+        // Render Grid Function with Real Video Thumbnail Covers
         const renderGrid = () => {
-            gridContainer.innerHTML = ''; // clear current
+            gridContainer.innerHTML = '';
             const filtered = portfolioData.filter(item => item.category === activeCategory);
             
-            // To prevent massive load times, limit to first 12 items initially if needed,
-            // but here we just render them all since it's filtered per category.
             filtered.forEach((item, index) => {
                 const card = document.createElement('div');
                 card.className = 'dynamic-card';
                 const driveUrl = `https://drive.google.com/file/d/${item.id}/view?usp=sharing`;
                 const previewUrl = `https://drive.google.com/file/d/${item.id}/preview`;
+                const thumbnailUrl = `https://drive.google.com/thumbnail?id=${item.id}&sz=w800`;
                 const isVideo = item.category.toLowerCase().includes('video') || item.category.toLowerCase().includes('ugc') || item.category.toLowerCase().includes('explainer') || item.category.toLowerCase().includes('dr') || item.category.toLowerCase().includes('youtube');
 
                 card.innerHTML = `
-                    <div style="background: #0D1619; width: 100%; aspect-ratio: 16/9; border: 1px solid var(--glass-border); overflow: hidden; position: relative; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.08);">
-                        <iframe src="${previewUrl}" width="100%" height="100%" frameborder="0" loading="lazy" style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;" allow="autoplay" allowfullscreen></iframe>
+                    <div class="media-container-box" style="background: #0D1619; width: 100%; aspect-ratio: 16/9; border: 1px solid var(--glass-border); overflow: hidden; position: relative; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.08);">
+                        <div class="video-cover-card" data-src="${previewUrl}" style="width: 100%; height: 100%; position: relative; cursor: pointer;">
+                            <img src="${thumbnailUrl}" alt="${item.category}" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.85); transition: transform 0.4s ease, filter 0.4s ease;" class="cover-thumb-img" onerror="this.style.display='none';">
+                            <div style="position: absolute; inset: 0; background: rgba(13, 22, 25, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; transition: background 0.3s ease;" class="cover-overlay">
+                                <div style="width: 52px; height: 52px; border-radius: 50%; background: #FF5722; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; padding-left: 3px; box-shadow: 0 6px 20px rgba(255,87,34,0.5); transition: transform 0.3s ease, background-color 0.3s ease;" class="play-btn-circle">▶</div>
+                                <span style="color: #FDFBF7; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.6);">${isVideo ? 'Click to Play Video' : 'Click to View Asset'}</span>
+                            </div>
+                        </div>
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 2px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 2px;">
                         <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #0D2A30;">${item.title ? `${item.category} — ${item.title}` : item.category} #${index + 1}</span>
                         <a href="${driveUrl}" target="_blank" rel="noopener noreferrer" class="portfolio-direct-link" style="font-size: 0.8rem; font-weight: 600; color: #FF5722; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
-                            ${isVideo ? 'Watch Video ↗' : 'View High-Res ↗'}
+                            ${isVideo ? 'Watch Direct ↗' : 'View High-Res ↗'}
                         </a>
                     </div>
                 `;
+
+                // Click event: Seamlessly load live player iframe on demand
+                const cover = card.querySelector('.video-cover-card');
+                if (cover) {
+                    cover.addEventListener('click', () => {
+                        const src = cover.getAttribute('data-src');
+                        const parent = cover.parentElement;
+                        parent.innerHTML = `<iframe src="${src}" width="100%" height="100%" frameborder="0" style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;" allow="autoplay" allowfullscreen></iframe>`;
+                    });
+                }
+
                 gridContainer.appendChild(card);
             });
         };
