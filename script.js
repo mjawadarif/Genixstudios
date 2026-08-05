@@ -275,20 +275,46 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // To prevent massive load times, limit to first 12 items initially if needed,
             // but here we just render them all since it's filtered per category.
-            filtered.forEach(item => {
+            filtered.forEach((item, index) => {
                 const card = document.createElement('div');
                 card.className = 'dynamic-card';
+                const driveUrl = `https://drive.google.com/file/d/${item.id}/view?usp=sharing`;
+                const previewUrl = `https://drive.google.com/file/d/${item.id}/preview`;
+                const isVideo = item.category.toLowerCase().includes('video') || item.category.toLowerCase().includes('ugc') || item.category.toLowerCase().includes('explainer') || item.category.toLowerCase().includes('dr') || item.category.toLowerCase().includes('youtube');
+
                 card.innerHTML = `
-                    <div style="background: var(--bg-alt); width: 100%; aspect-ratio: 16/9; border: 1px solid var(--glass-border); overflow: hidden; position: relative; border-radius: 4px;">
-                        <iframe src="https://drive.google.com/file/d/${item.id}/preview" width="100%" height="100%" frameborder="0" loading="lazy" style="position: absolute; top:0; left:0; width:100%; height:100%;" allowfullscreen></iframe>
+                    <div style="background: #0D1619; width: 100%; aspect-ratio: 16/9; border: 1px solid var(--glass-border); overflow: hidden; position: relative; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.08);">
+                        <iframe src="${previewUrl}" width="100%" height="100%" frameborder="0" loading="lazy" style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;" allow="autoplay" allowfullscreen></iframe>
                     </div>
-                    <div style="text-align: center;">
-                        <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent);">${item.title || item.category}</span>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 2px;">
+                        <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #0D2A30;">${item.title ? `${item.category} — ${item.title}` : item.category} #${index + 1}</span>
+                        <a href="${driveUrl}" target="_blank" rel="noopener noreferrer" class="portfolio-direct-link" style="font-size: 0.8rem; font-weight: 600; color: #FF5722; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                            ${isVideo ? 'Watch Video ↗' : 'View High-Res ↗'}
+                        </a>
                     </div>
                 `;
                 gridContainer.appendChild(card);
             });
         };
+
+        // Auto-stop previous videos when moving to a new video card
+        let activeCardRef = null;
+        gridContainer.addEventListener('mouseenter', (e) => {
+            const card = e.target.closest('.dynamic-card');
+            if (card && card !== activeCardRef) {
+                gridContainer.querySelectorAll('.dynamic-card').forEach(otherCard => {
+                    if (otherCard !== card) {
+                        const iframe = otherCard.querySelector('iframe');
+                        if (iframe && iframe.src) {
+                            const src = iframe.src;
+                            iframe.src = '';
+                            iframe.src = src;
+                        }
+                    }
+                });
+                activeCardRef = card;
+            }
+        }, true);
 
         // Initial Render
         renderGrid();
