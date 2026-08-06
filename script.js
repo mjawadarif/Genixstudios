@@ -171,6 +171,10 @@ document.addEventListener('DOMContentLoaded', () => {
         { category: "DR Video", id: "19kgHC2bmZ_XfT6Rc-6-95XO5g06iXKyW" },
         { category: "DR Video", id: "1Q6_iWexLOxC5sO7TZGAD_Jo03VuRTunv" },
         { category: "DR Video", id: "1YaZr0JA7Ve84gb0Tlwqc9nRXNhybiJNH" },
+        // Google Ads Certified Creative
+        { category: "Google Ads", title: "YouTube In-Stream Ad", id: "1mEUHmbtB3_7zFl7aPf9NCpexqIOcInrX" },
+        { category: "Google Ads", title: "Performance Max Asset", id: "19kgHC2bmZ_XfT6Rc-6-95XO5g06iXKyW" },
+        { category: "Google Ads", title: "YouTube Shorts Ad", id: "1Q6_iWexLOxC5sO7TZGAD_Jo03VuRTunv" },
         // UGC
         { category: "UGC", id: "1cQV16htOYeakYYUwi6Z7pWHqf-QjicAG" },
         // Art enhancement for print
