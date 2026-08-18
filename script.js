@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const moveDx = cursorX - lastX;
             const moveDy = cursorY - lastY;
             const dist = Math.hypot(moveDx, moveDy);
-            
+
             const moveAngle = Math.atan2(moveDy, moveDx);
             const emitAngle = moveAngle + Math.PI;
 
@@ -110,15 +110,30 @@ document.addEventListener('DOMContentLoaded', () => {
         animateCursorAndFuel();
 
         document.addEventListener('mouseover', (e) => {
-            const btnInquire = e.target.closest('.btn-inquire');
+            const btnInquire = e.target.closest('.btn-inquire, .stage-cta-btn');
             const filterBtn = e.target.closest('.portfolio-filter-btn');
             const dynamicCard = e.target.closest('.dynamic-card');
+            const folderTab = e.target.closest('.folder-tab');
+            const popoutChip = e.target.closest('.popout-chip');
             const navLink = e.target.closest('.nav-link, .brand-logo');
-            const watermark = e.target.closest('.interactive-watermark');
+            const heroCard = e.target.closest('.hero-main-card, .hero-floating-card');
+            const serviceCard3D = e.target.closest('.services-3d-main-card, .services-floating-card');
 
             if (watermark) {
                 cursor.classList.add('has-text');
                 if (cursorText) cursorText.innerText = 'MORPH';
+            } else if (heroCard) {
+                cursor.classList.add('has-text');
+                if (cursorText) cursorText.innerText = 'SPECIALIST';
+            } else if (serviceCard3D) {
+                cursor.classList.add('has-text');
+                if (cursorText) cursorText.innerText = 'CAPABILITY';
+            } else if (folderTab) {
+                cursor.classList.add('has-text');
+                if (cursorText) cursorText.innerText = 'SELECT';
+            } else if (popoutChip) {
+                cursor.classList.add('has-text');
+                if (cursorText) cursorText.innerText = 'FEATURE';
             } else if (btnInquire) {
                 cursor.classList.add('has-text');
                 if (cursorText) cursorText.innerText = 'CONNECT';
@@ -138,6 +153,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // 3D Parallax Tilt Hero UI Stage (Adrian Rusnac / Vivid Motion Style)
+    const heroSection = document.getElementById('hero-section');
+    const stage3D = document.getElementById('hero-3d-stage');
+
+    if (heroSection && stage3D && window.matchMedia("(pointer: fine)").matches) {
+        let targetRotateX = 0, targetRotateY = 0;
+        let currentRotateX = 0, currentRotateY = 0;
+
+        heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+            targetRotateY = x * 22; // max tilt
+            targetRotateX = -y * 22;
+        });
+
+        heroSection.addEventListener('mouseleave', () => {
+            targetRotateX = 0;
+            targetRotateY = 0;
+        });
+
+        const animate3DStage = () => {
+            currentRotateX += (targetRotateX - currentRotateX) * 0.08;
+            currentRotateY += (targetRotateY - currentRotateY) * 0.08;
+
+            stage3D.style.transform = `rotateX(${currentRotateX.toFixed(2)}deg) rotateY(${currentRotateY.toFixed(2)}deg)`;
+
+            requestAnimationFrame(animate3DStage);
+        };
+        animate3DStage();
+    }
+
     // Navbar scroll effect
     const navbar = document.querySelector('.navbar');
     window.addEventListener('scroll', () => {
@@ -153,9 +201,9 @@ document.addEventListener('DOMContentLoaded', () => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
             const targetId = this.getAttribute('href');
-            if(targetId === '#') return;
+            if (targetId === '#') return;
             const target = document.querySelector(targetId);
-            if(target) {
+            if (target) {
                 window.scrollTo({
                     top: target.offsetTop,
                     behavior: 'smooth'
@@ -163,6 +211,332 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Core Services Dataset for 3D Perspective Stage (Hero UI Animation Style)
+    const servicesData = [
+        {
+            category: "01 / Video",
+            badge: "01 / Video",
+            proofBadge: "Verified Retention Track Record",
+            title: "Direct Response Video Editing",
+            desc: "High-retention Video Sales Letters (VSLs), paid ad creatives, talking-head edits, green-screen productions, and 2D motion graphics. Every cut is engineered around algorithmic attention spans and psychological conversion frameworks (AIDA / PAS) — built for measurable sales velocity.",
+            chips: [
+                "⚡ 3-Sec Hook Retention",
+                "📐 9:16 & 1:1 Multi-Format",
+                "🎧 Custom Sound Design",
+                "🎬 Kinetic Motion Titles",
+                "🚀 Split-Testing Iterations"
+            ],
+            deliverables: [
+                "Hook-first 3-second retention engineering",
+                "Multi-format ad variations (9:16, 1:1, 16:9)",
+                "Custom sound design & kinetic captions",
+                "Pacing & B-roll injection for zero drop-off",
+                "Fast iterative split-testing cuts"
+            ],
+            tags: ["After Effects", "Premiere Pro", "DaVinci Resolve", "CapCut", "AIDA / PAS", "Sound Design"],
+            proof: "60-second direct response spec ad for Revive IV Lounge, built on ElevenLabs AI voiceover + Premiere Pro with 85%+ initial retention.",
+            portfolioCategory: "DR Video",
+            // 3D Stage Visual Data
+            artIcon: "🎬",
+            artCategory: "DR Video",
+            artHeadline: "Direct Response Video Production",
+            artSub: "Algorithmic attention retention & psychological conversion cuts.",
+            metricIcon: "⚡",
+            metricVal: "85%+",
+            metricLbl: "3-Sec Hook Retention",
+            proofTitle: "Revive IV Lounge Spec Ad",
+            proofSub: "Verified Performance",
+            stackTags: ["Premiere Pro", "After Effects", "DaVinci"]
+        },
+        {
+            category: "02 / Image",
+            badge: "02 / Image",
+            proofBadge: "300 DPI Museum Grade",
+            title: "Print-Grade Upscaling & Photo Restoration",
+            desc: "Specialized high-fidelity image enlargement, noise reduction, detail restoration, and automated color balancing. We take low-res or AI-generated inputs and output museum-grade, 300 DPI print-ready creative assets that hold up flawlessly on billboards, retail walls, and luxury packaging.",
+            chips: [
+                "🔍 Lossless 4x - 16x Upscale",
+                "🖨️ 300 DPI CMYK Separation",
+                "✨ Artifact & Grain Recovery",
+                "⚙️ Photoshop Batch Automation",
+                "🖼️ Fine-Art Texture Fidelity"
+            ],
+            deliverables: [
+                "Lossless 4x - 16x enlargement & sharpening",
+                "Museum-grade 300 DPI CMYK / RGB separation",
+                "Scratch, grain & artifact restoration",
+                "Photoshop batch automation pipelines",
+                "Fine-art texture & edge fidelity recovery"
+            ],
+            tags: ["Photoshop", "300 DPI Print", "Custom Upscaling", "Batch Automation", "Noise Reduction"],
+            proof: "Large-format wall décor & fine art canvas prints output at 300 DPI for luxury retainer client Crib of Art (Netherlands).",
+            portfolioCategory: "Print Art",
+            // 3D Stage Visual Data
+            artIcon: "🖼️",
+            artCategory: "Print Art",
+            artHeadline: "300 DPI High-Resolution Art Engine",
+            artSub: "Lossless detail recovery & CMYK separation for luxury print.",
+            metricIcon: "🔍",
+            metricVal: "300 DPI",
+            metricLbl: "Museum-Grade Scaling",
+            proofTitle: "Crib of Art (Netherlands)",
+            proofSub: "Large-Format Retainer",
+            stackTags: ["Photoshop", "Topaz AI", "CMYK Batch"]
+        },
+        {
+            category: "03 / Design",
+            badge: "03 / Design",
+            proofBadge: "High-CTR Conversion Design",
+            title: "Graphic Design & Product Creative",
+            desc: "Custom digital marketing creative, lifestyle product mockups, and high-impact social assets designed to maximize click-through rates (CTR). We merge luxury aesthetics with conversion design so your brand commands authority across every paid channel.",
+            chips: [
+                "🎯 High-CTR Paid Ad Creatives",
+                "💎 AI Lifestyle Product Shoots",
+                "📦 Luxury Packaging & Collateral",
+                "📱 Thumb-Stopping Social Sets",
+                "🎨 Complete Brand Toolkits"
+            ],
+            deliverables: [
+                "High-converting static & carousel ad sets",
+                "Hyper-realistic AI lifestyle product shoots",
+                "Branded marketing collateral & packaging",
+                "Thumb-stopping social visual systems",
+                "Complete visual asset toolkits for media buyers"
+            ],
+            tags: ["Photoshop", "Illustrator", "AI Imaging", "E-commerce Art", "Ad Creatives"],
+            proof: "Hyper-realistic product photography and creative suite for luxury jewelry and e-commerce beauty brands.",
+            portfolioCategory: "AI Product Photo",
+            // 3D Stage Visual Data
+            artIcon: "✨",
+            artCategory: "Creative Design",
+            artHeadline: "Conversion-Led Visual Systems",
+            artSub: "Thumb-stopping lifestyle imagery & brand collateral.",
+            metricIcon: "💎",
+            metricVal: "2.8x",
+            metricLbl: "Average CTR Lift",
+            proofTitle: "Luxury Beauty & Jewelry",
+            proofSub: "Brand Growth Suite",
+            stackTags: ["Illustrator", "Photoshop", "AI Imaging"]
+        },
+        {
+            category: "04 / Google Ads",
+            badge: "04 / Google Ads",
+            proofBadge: "Google Certified Specialist",
+            title: "Certified Google Ads & YouTube Video Creative",
+            desc: "As a Certified Google Ads Creative Specialist, we design video and banner creative optimized specifically for Google's bidding algorithms. Complete asset suites crafted to maximize Ad Rank, boost CTR, lower Cost-Per-Click (CPC), and maintain 100% Google policy compliance.",
+            chips: [
+                "▶️ YouTube In-Stream Video",
+                "⚡ Performance Max Full Suites",
+                "📱 Vertical YouTube Shorts Ads",
+                "★ Responsive Display Banners",
+                "🛡️ 100% Policy Compliance"
+            ],
+            deliverables: [
+                "Skippable & non-skippable YouTube In-Stream ads",
+                "Complete Performance Max video & image suites",
+                "High-CTR animated & responsive display banners",
+                "Bumper ads & vertical YouTube Shorts creative",
+                "Algorithmic compliance & Quality Score optimization"
+            ],
+            tags: ["Google Ads Certified", "YouTube In-Stream", "Performance Max", "YouTube Shorts", "Display Banners"],
+            proof: "High-CTR YouTube In-Stream & PMax video ad campaigns with 100% Google policy compliance and optimized Quality Scores.",
+            portfolioCategory: "Google Ads",
+            // 3D Stage Visual Data
+            artIcon: "🎯",
+            artCategory: "Google Certified",
+            artHeadline: "Algorithmic Ad Optimization",
+            artSub: "PMax and YouTube video suites built for lower CPCs.",
+            metricIcon: "★",
+            metricVal: "100%",
+            metricLbl: "Policy Compliance",
+            proofTitle: "YouTube In-Stream & PMax",
+            proofSub: "Certified Optimization",
+            stackTags: ["Google Ads", "YouTube Shorts", "PMax Suite"]
+        },
+        {
+            category: "05 / Support",
+            badge: "05 / Support",
+            proofBadge: "98%+ CSAT Retention",
+            title: "Dedicated Customer Service & Support Operations",
+            desc: "Dedicated, high-touch customer experience management for scaling e-commerce stores and digital brands. We handle multi-channel inquiries, order status tracking, returns/disputes, and VIP client support with lightning-fast response times so your brand retains more customers.",
+            chips: [
+                "💬 24/7 Live Chat & Ticketing",
+                "🛒 Shopify, Gorgias & Zendesk",
+                "📦 Order Tracking & Returns",
+                "🛡️ Chargeback & Dispute Defense",
+                "📈 Proactive LTV Retention"
+            ],
+            deliverables: [
+                "24/7 or coverage-based live chat & email ticketing",
+                "Shopify, Gorgias & Zendesk deep integration",
+                "Order tracking, returns & chargeback mitigation",
+                "SOP creation & canned response architecture",
+                "Proactive customer retention & dispute prevention"
+            ],
+            tags: ["Zendesk", "Gorgias", "Shopify CX", "Live Chat", "Email Ticketing", "Omnichannel"],
+            proof: "End-to-end multi-channel ticket resolution and customer satisfaction management for 7-figure e-commerce stores with 98%+ CSAT.",
+            portfolioCategory: "DR Video",
+            // 3D Stage Visual Data
+            artIcon: "💬",
+            artCategory: "CX Operations",
+            artHeadline: "Full-Cycle Support Operations",
+            artSub: "Fast ticket resolution, chargeback defense & CSAT growth.",
+            metricIcon: "🛡️",
+            metricVal: "98%+",
+            metricLbl: "CSAT Resolution",
+            proofTitle: "7-Figure Shopify Brands",
+            proofSub: "Omnichannel Support",
+            stackTags: ["Zendesk", "Gorgias", "Shopify CX"]
+        }
+    ];
+
+    // Minimalist 3D Services Stage Controller (Hero UI Animation Style)
+    const folderTabs = document.querySelectorAll('.folder-tab');
+    const stageCard = document.getElementById('stage-card');
+    const stageCatPill = document.getElementById('stage-cat-pill');
+    const stageProofBadge = document.getElementById('stage-proof-badge');
+    const stageTitle = document.getElementById('stage-title');
+    const stageDesc = document.getElementById('stage-desc');
+    const stageChips = document.getElementById('stage-chips');
+    const stageDeliverablesList = document.getElementById('stage-deliverables-list');
+    const stagePortfolioBtn = document.getElementById('stage-portfolio-btn');
+
+    // 3D Stage Elements
+    const s3dCategoryTag = document.getElementById('s3d-category-tag');
+    const s3dArtIcon = document.getElementById('s3d-art-icon');
+    const s3dCardHeadline = document.getElementById('s3d-card-headline');
+    const s3dCardSub = document.getElementById('s3d-card-sub');
+    const s3dSatIcon = document.getElementById('s3d-sat-icon');
+    const s3dSatVal = document.getElementById('s3d-sat-val');
+    const s3dSatLbl = document.getElementById('s3d-sat-lbl');
+    const s3dSatProofText = document.getElementById('s3d-sat-proof-text');
+    const s3dSatProofSub = document.getElementById('s3d-sat-proof-sub');
+    const s3dSatTags = document.getElementById('s3d-sat-tags');
+
+    let currentActiveServiceIndex = 0;
+
+    const renderStageService = (index, animate = true) => {
+        const data = servicesData[index];
+        if (!data || !stageCard) return;
+
+        currentActiveServiceIndex = index;
+
+        const updateContent = () => {
+            // Left Column Text
+            if (stageCatPill) stageCatPill.innerText = data.badge;
+            if (stageProofBadge) stageProofBadge.innerText = data.proofBadge;
+            if (stageTitle) stageTitle.innerText = data.title;
+            if (stageDesc) stageDesc.innerText = data.desc;
+
+            if (stageChips) {
+                stageChips.innerHTML = data.chips.map(chip => `<span class="popout-chip">${chip}</span>`).join('');
+            }
+
+            if (stageDeliverablesList) {
+                stageDeliverablesList.innerHTML = data.deliverables.map(d => `<li>${d}</li>`).join('');
+            }
+
+            // Right Column 3D Stage Center Card & Satellite Badges
+            if (s3dCategoryTag) s3dCategoryTag.innerText = data.artCategory;
+            if (s3dArtIcon) s3dArtIcon.innerText = data.artIcon;
+            if (s3dCardHeadline) s3dCardHeadline.innerText = data.artHeadline;
+            if (s3dCardSub) s3dCardSub.innerText = data.artSub;
+
+            if (s3dSatIcon) s3dSatIcon.innerText = data.metricIcon;
+            if (s3dSatVal) s3dSatVal.innerText = data.metricVal;
+            if (s3dSatLbl) s3dSatLbl.innerText = data.metricLbl;
+
+            if (s3dSatProofText) s3dSatProofText.innerText = data.proofTitle;
+            if (s3dSatProofSub) s3dSatProofSub.innerText = data.proofSub;
+
+            if (s3dSatTags) {
+                s3dSatTags.innerHTML = data.stackTags.map(tag => `<span>${tag}</span>`).join('');
+            }
+        };
+
+        if (animate) {
+            stageCard.classList.add('is-switching');
+            setTimeout(() => {
+                updateContent();
+                stageCard.classList.remove('is-switching');
+            }, 160);
+        } else {
+            updateContent();
+        }
+    };
+
+    // Initialize Stage on load
+    renderStageService(0, false);
+
+    folderTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const idx = parseInt(tab.getAttribute('data-index'), 10);
+            if (idx === currentActiveServiceIndex) return;
+
+            folderTabs.forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+            renderStageService(idx, true);
+        });
+    });
+
+    // 3D Parallax Tilt for Services Stage (Hero UI Animation Style)
+    const servicesSection = document.getElementById('services');
+    const services3DStage = document.getElementById('services-3d-stage');
+
+    if (servicesSection && services3DStage && window.matchMedia("(pointer: fine)").matches) {
+        let sTargetRotateX = 0, sTargetRotateY = 0;
+        let sCurrentRotateX = 0, sCurrentRotateY = 0;
+
+        servicesSection.addEventListener('mousemove', (e) => {
+            const rect = servicesSection.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+            sTargetRotateY = x * 20; // 10 deg tilt
+            sTargetRotateX = -y * 20;
+        });
+
+        servicesSection.addEventListener('mouseleave', () => {
+            sTargetRotateX = 0;
+            sTargetRotateY = 0;
+        });
+
+        const animateServices3DStage = () => {
+            sCurrentRotateX += (sTargetRotateX - sCurrentRotateX) * 0.08;
+            sCurrentRotateY += (sTargetRotateY - sCurrentRotateY) * 0.08;
+
+            services3DStage.style.transform = `rotateX(${sCurrentRotateX.toFixed(2)}deg) rotateY(${sCurrentRotateY.toFixed(2)}deg)`;
+
+            requestAnimationFrame(animateServices3DStage);
+        };
+        animateServices3DStage();
+    }
+
+    if (stagePortfolioBtn) {
+        stagePortfolioBtn.addEventListener('click', () => {
+            const currentData = servicesData[currentActiveServiceIndex];
+            const portfolioSection = document.getElementById('portfolio');
+            if (portfolioSection) {
+                window.scrollTo({
+                    top: portfolioSection.offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+            if (currentData && currentData.portfolioCategory) {
+                const targetBtn = Array.from(document.querySelectorAll('.portfolio-filter-btn'))
+                    .find(btn => btn.innerText.trim().toLowerCase() === currentData.portfolioCategory.toLowerCase());
+                if (targetBtn) {
+                    targetBtn.click();
+                }
+            }
+        });
+    }
 
     // Portfolio Data
     const portfolioData = [
@@ -254,7 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (filterContainer && gridContainer) {
         // Extract unique categories
         const categories = [...new Set(portfolioData.map(item => item.category))];
-        
+
         // Setup initial default category
         let activeCategory = categories[0];
 
@@ -276,7 +650,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const renderGrid = () => {
             gridContainer.innerHTML = '';
             const filtered = portfolioData.filter(item => item.category === activeCategory);
-            
+
             filtered.forEach((item, index) => {
                 const card = document.createElement('div');
                 card.className = 'dynamic-card';
@@ -346,7 +720,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Hero Animations
         const tl = gsap.timeline();
-        
+
         tl.to('.hero-title .word', {
             y: 0,
             duration: 1,
@@ -354,17 +728,17 @@ document.addEventListener('DOMContentLoaded', () => {
             ease: "power4.out",
             delay: 0.2
         })
-        .to('.hero-description', {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: "power2.out"
-        }, "-=0.5")
-        .to('.hero-visual', {
-            opacity: 1,
-            duration: 1.5,
-            ease: "power2.out"
-        }, "-=0.8");
+            .to('.hero-description', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                ease: "power2.out"
+            }, "-=0.5")
+            .to('.hero-visual', {
+                opacity: 1,
+                duration: 1.5,
+                ease: "power2.out"
+            }, "-=0.8");
 
         // Scroll animations for sections
         gsap.utils.toArray('.section-title').forEach(title => {
