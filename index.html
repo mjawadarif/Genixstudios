@@ -146,7 +146,9 @@
   <!-- Swiss Motion Typography: Space Grotesk + IBM Plex Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <style>
     :root {
@@ -155,8 +157,8 @@
       --surface-deep: #E2E2DC;
       --ink: #0A0A0A;
       --muted: #555550;
-      --accent: #E63B19;
-      --accent-hover: #C82F11;
+      --accent: #C12B0F;
+      --accent-hover: #9E210A;
       --line: rgba(10, 10, 10, 0.18);
       --line-strong: rgba(10, 10, 10, 0.35);
       --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
