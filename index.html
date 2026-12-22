@@ -11,13 +11,13 @@
   <!-- Primary Meta Tags -->
   <title>GENIX Studios | Direct Response Video, AI Creative &amp; 300 DPI Print | Jawad Arif</title>
   <meta name="title" content="GENIX Studios | Direct Response Video, AI Creative &amp; 300 DPI Print | Jawad Arif">
-  <meta name="description" content="Genix Studios, led by Upwork Top Rated Plus Specialist Jawad Arif. High-retention direct response video ads, Certified Google &amp; YouTube Ads creative, 300 DPI print upscaling, and e-commerce CX operations.">
+  <meta name="description" content="Genix Studios, led by Upwork Top Rated Plus Specialist Jawad Arif. Direct response video ads, Certified Google &amp; YouTube Ads creative, 300 DPI print upscaling, and e-commerce CX operations.">
   <meta name="author" content="Jawad Arif">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mjawadarif.github.io/Genixstudios/">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- Open Graph / Social (Fixed Absolute URLs) -->
+  <!-- Open Graph / Social (Absolute URLs) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mjawadarif.github.io/Genixstudios/">
   <meta property="og:title" content="GENIX Studios | Creative Solutions. Powerful Visuals.">
@@ -30,7 +30,7 @@
   <meta name="twitter:description" content="Direct response video editing, Certified Google &amp; YouTube Ads creative, and 300 DPI print-grade assets for scaling e-commerce brands.">
   <meta name="twitter:image" content="https://mjawadarif.github.io/Genixstudios/portrait.jpg">
 
-  <!-- Structured Data (JSON-LD with Absolute Image URL & Accurate Scope) -->
+  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,7 +41,7 @@
     "founder": {
       "@type": "Person",
       "name": "Jawad Arif",
-      "jobTitle": "Founder &amp; Visual Media Specialist",
+      "jobTitle": "Founder & Visual Media Specialist",
       "sameAs": [
         "https://www.upwork.com/freelancers/~0172b7c29990f6754f",
         "https://www.linkedin.com/in/mjawadarif-designer"
@@ -64,632 +64,1315 @@
   }
   </script>
 
-  <!-- Fonts -->
+  <!-- Swiss Motion Typography: Space Grotesk + IBM Plex Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS & Lucide Icons -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#0B0C0E',
-            charcoal: '#131518',
-            elevated: '#1A1D22',
-            ivory: '#F4F1EA',
-            stone: '#9A9EA6',
-            gold: '#C8A45D',
-            goldLight: '#DFC183'
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-obsidian: #0B0C0E;
-      --bg-charcoal: #131518;
-      --bg-elevated: #1A1D22;
-      --text-ivory: #F4F1EA;
-      --text-muted: #9A9EA6;
-      --accent-gold: #C8A45D;
-      --border-hairline: rgba(244, 241, 234, 0.09);
-      --border-gold: rgba(200, 164, 93, 0.35);
+      --bg: #F7F7F5;
+      --surface: #ECECE8;
+      --surface-deep: #E2E2DC;
+      --ink: #0A0A0A;
+      --muted: #555550;
+      --accent: #E63B19;
+      --accent-hover: #C82F11;
+      --line: rgba(10, 10, 10, 0.18);
+      --line-strong: rgba(10, 10, 10, 0.35);
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --max-w: 1380px;
     }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      background-color: var(--bg-obsidian);
-      color: var(--text-ivory);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.55;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    .hairline {
-      border-color: var(--border-hairline);
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
-    .gold-border {
-      border-color: var(--border-gold);
+    .display {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
     }
 
-    .editorial-glow {
-      background: radial-gradient(60% 50% at 75% 15%, rgba(200, 164, 93, 0.11) 0%, rgba(11, 12, 14, 0) 70%);
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
     }
 
-    .nav-scrolled {
-      background-color: rgba(11, 12, 14, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-hairline);
+    /* Sticky Swiss Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 247, 245, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .card-hover {
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
+    .nav-bar {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 64px;
     }
 
-    .card-hover:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-gold);
-      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 24px;
+      border-right: 1px solid var(--line);
     }
 
-    .tab-pill-active {
-      background-color: var(--accent-gold);
-      color: #0B0C0E;
-      border-color: var(--accent-gold);
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.04em;
     }
 
-    .fade-in {
-      animation: fadeIn 260ms ease-out;
+    .brand-dot { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+      flex: 1;
+      justify-content: flex-end;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 20px;
+      border-left: 1px solid var(--line);
+      color: var(--muted);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 24px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-left: 1px solid var(--line);
+      font-weight: 600;
+      transition: background-color 160ms ease;
+    }
+
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    .mobile-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      background: transparent;
+      border: none;
+      border-left: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .mobile-drawer.open { display: block; }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-drawer a.drawer-cta {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* 01. Architectural Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-left {
+      padding: 36px 40px 36px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .status-live {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 4.8vw, 66px);
+      text-transform: uppercase;
+    }
+
+    .hero-title .accent-word { color: var(--accent); }
+
+    .hero-lede {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.65;
+    }
+
+    .hero-lede strong { color: var(--ink); font-weight: 600; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 26px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      font-weight: 600;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-solid:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 26px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-weight: 500;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .hero-right {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 380px;
+      background: #1A1A18;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.04);
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      color: #F7F7F5;
+      background: linear-gradient(155deg, #1E1E1C 0%, #0A0A0A 100%);
+      z-index: 0;
+    }
+
+    .portrait-img { position: relative; z-index: 1; }
+
+    .hero-right-footer {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg);
+    }
+
+    .reel-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      font-weight: 500;
+      transition: background-color 160ms ease, border-color 160ms ease;
+      white-space: nowrap;
+    }
+
+    .reel-trigger:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* 02. Proof Strip */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .proof-cell {
+      padding: 28px 28px;
+      border-right: 1px solid var(--line);
+    }
+
+    .proof-cell:last-child { border-right: none; }
+
+    .proof-val {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .client-bar {
+      padding: 18px 28px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .client-names {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .client-sep {
+      color: var(--accent);
+      margin: 0 10px;
+      font-family: var(--font-mono);
+    }
+
+    /* Shared Section Header */
+    .section-head {
+      padding: 56px 40px 32px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4.4vw, 56px);
+      text-transform: uppercase;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 440px;
+      justify-self: end;
+    }
+
+    /* 03. Selected Works (Asymmetric Swiss Grid) */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .filter-tab {
+      padding: 15px 22px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--line);
+      color: var(--muted);
+      transition: background-color 160ms ease, color 160ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-tab:hover {
+      background: var(--surface-deep);
+      color: var(--ink);
+    }
+
+    .filter-tab.active {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .filter-tab.active .tab-count { color: var(--accent); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .work-card {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: background-color 180ms ease;
+    }
+
+    .work-card.featured {
+      grid-column: span 2;
+    }
+
+    .work-card:hover {
+      background: var(--surface);
+    }
+
+    .work-card:hover .work-play {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .work-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #141412;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-card:hover .work-media img {
+      transform: scale(1.03);
+    }
+
+    .work-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      background: rgba(10, 10, 10, 0.86);
+      color: #F7F7F5;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .work-play {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 40px;
+      height: 40px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: all 160ms ease;
+    }
+
+    .work-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .work-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .work-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .work-footer {
+      padding: 24px 40px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: center;
+      background: var(--bg);
+    }
+
+    /* 04. Core Capabilities Ledger */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.4fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cap-list {
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cap-row-btn {
+      text-align: left;
+      padding: 24px 28px;
+      background: var(--bg);
+      color: var(--ink);
+      border: none;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .cap-row-btn:last-child { border-bottom: none; }
+
+    .cap-row-btn:hover { background: var(--surface); }
+
+    .cap-row-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-left: 4px solid var(--accent);
+    }
+
+    .cap-row-btn.active .cap-num { color: var(--accent); }
+
+    .cap-row-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .cap-detail {
+      padding: 40px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .cap-detail-top {
+      display: grid;
+      grid-template-columns: 1.4fr 0.75fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .cap-metric-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 20px;
+    }
+
+    .cap-metric-val {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      line-height: 1;
+      margin: 8px 0 4px;
+    }
+
+    .cap-deliv-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
+    }
+
+    .cap-deliv-list li {
+      font-size: 14px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .cap-deliv-list li::before {
+      content: "/";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .cap-proof-bar {
+      padding: 18px 20px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-tag {
+      padding: 5px 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    /* 05. Growth Partner 4-Column Exposed Grid */
+    .four-col-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .grid-cell {
+      padding: 32px 28px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--bg);
+      transition: background-color 160ms ease;
+    }
+
+    .grid-cell:last-child { border-right: none; }
+    .grid-cell:hover { background: var(--surface); }
+
+    .cell-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .cell-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* 06. Process Band */
+    .process-cell {
+      background: var(--surface);
+    }
+
+    .process-cell:hover { background: var(--surface-deep); }
+
+    /* 07. Contact & Project Brief Split */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-left {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .contact-channels {
+      border-top: 1px solid rgba(247, 247, 245, 0.2);
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(247, 247, 245, 0.2);
+      color: #F7F7F5;
+      transition: color 160ms ease, padding-left 160ms ease;
+    }
+
+    .channel-row:hover {
+      color: var(--accent);
+      padding-left: 6px;
+    }
+
+    .contact-right {
+      padding: 48px 40px;
+      background: var(--bg);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 13px 14px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      border-radius: 0;
+      transition: border-color 160ms ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .field textarea { resize: vertical; min-height: 110px; }
+
+    .form-error {
+      color: var(--accent);
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .form-error.show { display: block; }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+    }
+
+    /* Cinema Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(10, 10, 10, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 960px;
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-stage {
+      aspect-ratio: 16 / 9;
+      background: #0A0A0A;
+      width: 100%;
+    }
+
+    .modal-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+
+    .modal-close {
+      padding: 8px 14px;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      padding: 13px 20px;
+      background: var(--ink);
+      color: var(--bg);
+      border-left: 4px solid var(--accent);
+      display: none;
+    }
+
+    .toast.show { display: block; }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .cap-grid,
+      .contact-grid,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+      .hero-left,
+      .cap-list {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .section-desc { justify-self: start; }
+      .work-grid { grid-template-columns: repeat(2, 1fr); }
+      .work-card.featured { grid-column: span 2; }
+      .four-col-grid,
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-cell,
+      .proof-cell { border-bottom: 1px solid var(--line); }
+      .cap-detail-top { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .hero-left,
+      .section-head,
+      .cap-detail,
+      .contact-left,
+      .contact-right { padding: 32px 20px; }
+      .work-grid,
+      .four-col-grid,
+      .proof-grid,
+      .form-grid,
+      .cap-deliv-list { grid-template-columns: 1fr; }
+      .work-card.featured { grid-column: span 1; }
+      .work-card,
+      .grid-cell,
+      .proof-cell { border-right: none; }
+      .hero-right-footer { flex-direction: column; align-items: flex-start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms;
-        animation-iteration-count: 1;
-        transition-duration: 0.01ms;
-      }
-      .card-hover:hover { transform: none; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
-<body class="selection:bg-gold/30 selection:text-ivory">
+<body>
 
   <!-- Sticky Navigation -->
-  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-      <a href="#top" class="flex items-baseline gap-2 group focus:outline-none">
-        <span class="font-serif text-xl sm:text-2xl tracking-wider font-semibold text-ivory">GENIX<span class="text-gold">.</span></span>
-        <span class="text-[11px] uppercase tracking-[0.28em] text-gold font-medium">Studios</span>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a href="#top" class="brand-mark">
+        <span class="brand-name">GENIX<span class="brand-dot">.</span></span>
+        <span class="mono" style="color:var(--muted);">Studios</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.18em] text-stone font-medium" aria-label="Primary navigation">
-        <a href="#portfolio" class="hover:text-ivory transition-colors">Work</a>
-        <a href="#services" class="hover:text-ivory transition-colors">Capabilities</a>
-        <a href="#growth" class="hover:text-ivory transition-colors">Growth</a>
-        <a href="#process" class="hover:text-ivory transition-colors">Process</a>
-        <a href="#contact" class="px-5 py-2.5 rounded-full border border-gold/60 text-gold hover:bg-gold hover:text-obsidian transition-colors font-semibold tracking-[0.14em]">
-          Book a Call
-        </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#portfolio" class="nav-link mono">01 Work</a>
+        <a href="#services" class="nav-link mono">02 Capabilities</a>
+        <a href="#growth" class="nav-link mono">03 Growth</a>
+        <a href="#process" class="nav-link mono">04 Process</a>
+        <a href="#contact" class="nav-cta mono">Book a Call &rarr;</a>
       </nav>
 
-      <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border hairline text-ivory hover:border-gold/60 transition-colors" aria-label="Toggle navigation menu" aria-expanded="false">
-        <i data-lucide="menu" class="w-5 h-5"></i>
+      <button id="mobile-menu-btn" type="button" class="mobile-toggle mono" aria-label="Toggle navigation menu" aria-expanded="false">
+        Menu
       </button>
     </div>
 
-    <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-charcoal/95 backdrop-blur-xl border-b hairline px-6 py-6">
-      <div class="flex flex-col gap-4 text-sm uppercase tracking-[0.18em] text-stone">
-        <a href="#portfolio" class="mobile-nav-link py-2 hover:text-ivory">Selected Works</a>
-        <a href="#services" class="mobile-nav-link py-2 hover:text-ivory">Capabilities</a>
-        <a href="#growth" class="mobile-nav-link py-2 hover:text-ivory">Growth Partner</a>
-        <a href="#process" class="mobile-nav-link py-2 hover:text-ivory">Process</a>
-        <a href="#contact" class="mobile-nav-link mt-2 inline-flex justify-center px-5 py-3 rounded-full bg-gold text-obsidian font-semibold">Book a Strategy Call</a>
-      </div>
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="#portfolio" class="mono mobile-link">01 Selected Works</a>
+      <a href="#services" class="mono mobile-link">02 Capabilities</a>
+      <a href="#growth" class="mono mobile-link">03 Growth Partner</a>
+      <a href="#process" class="mono mobile-link">04 Process</a>
+      <a href="#contact" class="mono mobile-link drawer-cta">Book a Strategy Call &rarr;</a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- 01. HERO (Founder-Led Boutique Studio) -->
-    <section class="relative pt-32 pb-16 sm:pt-40 sm:pb-24 editorial-glow">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+  <main id="top" class="wrap">
 
-        <!-- Left Editorial Copy -->
-        <div class="lg:col-span-7 space-y-7">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-elevated border hairline text-xs tracking-wide text-ivory/90">
-            <span class="w-2 h-2 rounded-full bg-gold"></span>
-            <span>Booking 2 New Retainer Slots · Upwork Top Rated Plus</span>
-          </div>
+    <!-- 01. ARCHITECTURAL HERO -->
+    <section class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-meta-bar mono">
+          <span>ISLAMABAD &mdash; EST. 2022 // DIRECT RESPONSE &amp; 300 DPI PRINT</span>
+          <span class="status-live">[ BOOKING 2 RETAINER SLOTS ]</span>
+        </div>
 
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-ivory">
+        <div style="display:flex; flex-direction:column; gap:24px;">
+          <h1 class="display hero-title">
             Creative Solutions.<br>
-            <span class="italic text-gold">Powerful Visuals</span> Built to Convert.
+            <span class="accent-word">Powerful Visuals</span><br>
+            Built to Convert.
           </h1>
-
-          <p class="text-base sm:text-lg text-stone leading-relaxed max-w-2xl">
-            Led by <strong class="text-ivory font-medium">Jawad Arif</strong>, Genix Studios is a founder-led creative production studio engineering high-retention direct response video ads, Certified Google &amp; YouTube creative, and 300 DPI print-grade assets for scaling e-commerce brands.
+          <p class="hero-lede">
+            Led by <strong>Jawad Arif</strong> (Upwork Top Rated Plus Specialist). Genix Studios is a founder-led production studio engineering high-retention direct response video ads, Certified Google &amp; YouTube creative, and museum-grade 300 DPI print assets for scaling e-commerce brands.
           </p>
-
-          <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#portfolio" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gold text-obsidian font-semibold text-sm tracking-wide hover:bg-goldLight transition-colors">
-              <span>Explore Selected Works</span>
-              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-            </a>
-            <a href="#contact" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border hairline text-ivory text-sm font-medium hover:border-gold/60 hover:text-gold transition-colors">
-              <span>Start a Project Brief</span>
-            </a>
-          </div>
-
-          <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone">
-            <span class="inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold"></i> Google Ads Creative Certified</span>
-            <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i> Direct Founder Access</span>
-            <span class="inline-flex items-center gap-1.5"><i data-lucide="layers" class="w-3.5 h-3.5 text-gold"></i> Video · AI Ads · 300 DPI Print</span>
-          </div>
         </div>
 
-        <!-- Right Editorial Portrait & Featured Showreel Trigger -->
-        <div class="lg:col-span-5">
-          <div class="relative rounded-2xl overflow-hidden bg-charcoal border hairline shadow-2xl">
-            <div class="aspect-[4/5] w-full relative bg-elevated">
-              <img
-                id="founder-portrait"
-                src="https://mjawadarif.github.io/Genixstudios/portrait.jpg"
-                alt="Jawad Arif, Founder of Genix Studios"
-                width="800"
-                height="1000"
-                class="w-full h-full object-cover object-top"
-              >
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-transparent"></div>
+        <div class="btn-row">
+          <a href="#portfolio" class="btn-solid mono">Explore Selected Works &darr;</a>
+          <a href="#contact" class="btn-outline mono">Start a Project Brief &rarr;</a>
+        </div>
+      </div>
 
-              <!-- Clean Founder Caption & Featured Reel Button -->
-              <div class="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
-                <div>
-                  <p class="text-[11px] uppercase tracking-[0.22em] text-gold font-medium">Founder &amp; Creative Lead</p>
-                  <p class="font-serif text-2xl text-ivory mt-0.5">Jawad Arif</p>
-                  <p class="text-xs text-stone mt-0.5">Islamabad, Pakistan · Serving Global Brands</p>
-                </div>
-                <button
-                  id="hero-play-reel"
-                  type="button"
-                  class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-obsidian/85 backdrop-blur-md border border-gold/50 text-ivory text-xs font-medium hover:bg-gold hover:text-obsidian transition-colors"
-                >
-                  <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
-                  <span>Featured Ad</span>
-                </button>
+      <div class="hero-right">
+        <div class="portrait-wrap">
+          <div class="portrait-fallback">
+            <span class="mono" style="color:var(--accent);">GENIX STUDIOS // FOUNDER</span>
+            <div>
+              <p class="display" style="font-size:44px; color:#F7F7F5;">JAWAD ARIF</p>
+              <p class="mono" style="color:rgba(247,247,245,0.65); margin-top:6px;">VISUAL MEDIA &amp; MOTION SPECIALIST</p>
+            </div>
+          </div>
+          <img
+            id="founder-portrait"
+            src="https://mjawadarif.github.io/Genixstudios/portrait.jpg"
+            alt="Jawad Arif, Founder of Genix Studios"
+            width="800"
+            height="1000"
+            class="portrait-img"
+          >
+        </div>
+        <div class="hero-right-footer">
+          <div>
+            <p class="mono" style="color:var(--accent);">FOUNDER &amp; CREATIVE LEAD</p>
+            <p style="font-family:var(--font-display); font-size:20px; font-weight:700; margin-top:2px;">Jawad Arif</p>
+            <p class="mono" style="color:var(--muted); font-size:10px;">GOOGLE ADS CREATIVE CERTIFIED</p>
+          </div>
+          <button id="hero-play-reel" type="button" class="reel-trigger mono">
+            &#9654; Featured Ad
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. VERIFIED PROOF STRIP -->
+    <section aria-label="Verified Studio Credentials">
+      <div class="proof-grid">
+        <div class="proof-cell">
+          <p class="proof-val">Top Rated Plus</p>
+          <p class="mono" style="color:var(--accent);">Upwork Verified Tier</p>
+        </div>
+        <div class="proof-cell">
+          <p class="proof-val">100%</p>
+          <p class="mono" style="color:var(--muted);">Job Success Score</p>
+        </div>
+        <div class="proof-cell">
+          <p class="proof-val">92+</p>
+          <p class="mono" style="color:var(--muted);">Completed Contracts</p>
+        </div>
+        <div class="proof-cell">
+          <p class="proof-val">4,767+</p>
+          <p class="mono" style="color:var(--muted);">Verified Production Hours</p>
+        </div>
+      </div>
+      <div class="client-bar">
+        <span class="mono" style="color:var(--accent); font-weight:600;">TRUSTED BY</span>
+        <p class="client-names">
+          Crib of Art (Netherlands)<span class="client-sep">/</span>Unique Aesthetics Dubai<span class="client-sep">/</span>NuGenesis<span class="client-sep">/</span>Fort Lauderdale&ndash;Hollywood Intl. Airport
+        </p>
+      </div>
+    </section>
+
+    <!-- 03. SELECTED WORKS (Moved Directly Under Proof Strip) -->
+    <section id="portfolio">
+      <div class="section-head">
+        <div>
+          <p class="mono" style="color:var(--accent); margin-bottom:10px;">01 // SELECTED WORKS</p>
+          <h2 class="display section-title">Proof in Every Frame.</h2>
+        </div>
+        <p class="section-desc">
+          Consolidated across five production tracks. Click any piece to launch full-resolution playback or print detail in our viewer.
+        </p>
+      </div>
+
+      <div id="portfolio-filters" class="filter-strip" role="tablist" aria-label="Portfolio Tracks"></div>
+      <div id="portfolio-grid" class="work-grid"></div>
+      <div id="portfolio-pagination" class="work-footer"></div>
+    </section>
+
+    <!-- 04. CORE CAPABILITIES (Unified 5-Pillar Swiss Ledger — Google Ads Merged In) -->
+    <section id="services">
+      <div class="section-head">
+        <div>
+          <p class="mono" style="color:var(--accent); margin-bottom:10px;">02 // CORE CAPABILITIES</p>
+          <h2 class="display section-title">Five Disciplines. One Standard.</h2>
+        </div>
+        <p class="section-desc">
+          Every discipline shares the same direct-response rigor and print-grade precision—including our Certified Google &amp; YouTube Ads creative suite.
+        </p>
+      </div>
+
+      <div class="cap-grid">
+        <div id="cap-list" class="cap-list" role="tablist" aria-label="Core Capabilities"></div>
+
+        <div id="cap-detail" class="cap-detail" role="tabpanel">
+          <div>
+            <div class="cap-detail-top">
+              <div>
+                <p id="cap-badge" class="mono" style="color:var(--accent); margin-bottom:10px;"></p>
+                <h3 id="cap-title" class="display" style="font-size:clamp(26px, 3vw, 38px); margin-bottom:14px;"></h3>
+                <p id="cap-desc" style="font-size:15px; color:var(--muted); line-height:1.65;"></p>
+              </div>
+              <div class="cap-metric-box">
+                <p class="mono" style="color:var(--muted); font-size:10px;">VERIFIED BENCHMARK</p>
+                <p id="cap-metric-val" class="cap-metric-val"></p>
+                <p id="cap-metric-lbl" class="mono" style="color:var(--ink); font-size:10px;"></p>
               </div>
             </div>
+
+            <div style="margin-top:24px;">
+              <p class="mono" style="color:var(--ink); font-weight:600; margin-bottom:14px;">WHAT YOU RECEIVE</p>
+              <ul id="cap-deliverables" class="cap-deliv-list"></ul>
+            </div>
+
+            <div class="cap-proof-bar" style="margin-top:24px;">
+              <p id="cap-proof-title" class="mono" style="color:var(--accent); font-weight:600;"></p>
+              <p id="cap-proof-detail" style="font-size:14px; color:var(--muted);"></p>
+            </div>
+
+            <div style="margin-top:20px;">
+              <p class="mono" style="color:var(--muted); font-size:10px; margin-bottom:10px;">PRODUCTION STACK</p>
+              <div id="cap-stack" class="stack-row"></div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="padding-top:12px; border-top:1px solid var(--line);">
+            <button id="cap-inquire-btn" type="button" class="btn-solid mono">Inquire About This Service &rarr;</button>
+            <button id="cap-work-btn" type="button" class="btn-outline mono">View Matching Work &uarr;</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02. VERIFIED PROOF STRIP (Zero Duplicate Metrics) -->
-    <section class="border-y hairline bg-charcoal/60">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b hairline">
-          <div>
-            <p class="font-serif text-3xl sm:text-4xl text-ivory">Top Rated Plus</p>
-            <p class="text-xs uppercase tracking-[0.18em] text-gold mt-1.5">Upwork Verified Tier</p>
-          </div>
-          <div>
-            <p class="font-serif text-3xl sm:text-4xl text-ivory">100%</p>
-            <p class="text-xs uppercase tracking-[0.18em] text-stone mt-1.5">Job Success Score</p>
-          </div>
-          <div>
-            <p class="font-serif text-3xl sm:text-4xl text-ivory">92+</p>
-            <p class="text-xs uppercase tracking-[0.18em] text-stone mt-1.5">Completed Contracts</p>
-          </div>
-          <div>
-            <p class="font-serif text-3xl sm:text-4xl text-ivory">4,767+</p>
-            <p class="text-xs uppercase tracking-[0.18em] text-stone mt-1.5">Verified Production Hours</p>
-          </div>
+    <!-- 05. GROWTH PARTNER EXPANSION (On-Scope Only) -->
+    <section id="growth">
+      <div class="section-head">
+        <div>
+          <p class="mono" style="color:var(--accent); margin-bottom:10px;">03 // FOR EXISTING CLIENTS</p>
+          <h2 class="display section-title">Once Creative Wins, We Scale It.</h2>
         </div>
-        <div class="pt-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-stone">
-          <span class="uppercase tracking-[0.2em] text-[11px] text-gold">Trusted By</span>
-          <p class="text-ivory/80">
-            <span class="font-serif italic">Crib of Art</span> (Netherlands)
-            <span class="mx-2 text-gold/50">·</span>
-            <span class="font-serif italic">Unique Aesthetics Dubai</span>
-            <span class="mx-2 text-gold/50">·</span>
-            <span class="font-serif italic">NuGenesis</span>
-            <span class="mx-2 text-gold/50">·</span>
-            <span class="font-serif italic">Fort Lauderdale–Hollywood Intl. Airport</span>
-          </p>
-        </div>
+        <p class="section-desc">
+          No bloated agency menu—only the focused growth extensions our team runs once your creative engine is proven.
+        </p>
       </div>
-    </section>
 
-    <!-- 03. SELECTED WORKS (Moved Directly Below Proof Strip, Consolidated to 5 Pillars) -->
-    <section id="portfolio" class="py-20 sm:py-28">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <p class="text-xs uppercase tracking-[0.24em] text-gold font-medium mb-3">Selected Works</p>
-            <h2 class="font-serif text-3xl sm:text-5xl text-ivory leading-tight">
-              Proof in Every <span class="italic text-gold">Frame.</span>
-            </h2>
-          </div>
-          <p class="text-sm text-stone max-w-md">
-            Consolidated across five core production tracks. Click any piece to inspect full-resolution playback or print detail in our cinema viewer.
-          </p>
-        </div>
-
-        <!-- 5 Consolidated Buyer-Focused Filter Pills -->
-        <div id="portfolio-filters" class="flex flex-wrap gap-2.5 mb-10" role="tablist" aria-label="Portfolio categories"></div>
-
-        <!-- Portfolio Grid -->
-        <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-        <!-- Expand / Collapse Controls -->
-        <div id="portfolio-pagination" class="mt-10 text-center"></div>
-      </div>
-    </section>
-
-    <!-- 04. CORE CAPABILITIES (Unified 5-Pillar Split — Google Ads Merged In) -->
-    <section id="services" class="py-20 sm:py-28 bg-charcoal border-y hairline">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div>
-            <p class="text-xs uppercase tracking-[0.24em] text-gold font-medium mb-3">Core Capabilities</p>
-            <h2 class="font-serif text-3xl sm:text-5xl text-ivory leading-tight">
-              Five Disciplines. <span class="italic text-gold">One Studio Standard.</span>
-            </h2>
-          </div>
-          <p class="text-sm text-stone max-w-md border-l border-gold/50 pl-4">
-            Every discipline shares the same editorial eye and direct-response rigor—including our Certified Google &amp; YouTube Ads creative suite.
-          </p>
-        </div>
-
-        <!-- Clean Tab Bar (Lucide SVG Icons, Zero Emojis) -->
-        <div id="service-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8" role="tablist" aria-label="Core studio capabilities"></div>
-
-        <!-- Unified Editorial Split Panel -->
-        <div id="service-panel" role="tabpanel" class="rounded-2xl bg-obsidian border hairline p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start fade-in">
-          <!-- Left: Description & Deliverables -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="flex flex-wrap items-center gap-3">
-              <span id="svc-num-pill" class="px-3 py-1 rounded-full bg-elevated border hairline text-xs uppercase tracking-[0.16em] text-gold font-medium"></span>
-              <span id="svc-proof-badge" class="px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-xs text-goldLight font-medium"></span>
-            </div>
-
-            <h3 id="svc-title" class="font-serif text-2xl sm:text-4xl text-ivory leading-snug"></h3>
-            <p id="svc-desc" class="text-stone text-sm sm:text-base leading-relaxed"></p>
-
-            <div>
-              <h4 class="text-xs uppercase tracking-[0.2em] text-ivory/80 font-semibold mb-3">What You Receive</h4>
-              <ul id="svc-deliverables" class="space-y-2.5 text-sm text-ivory/90"></ul>
-            </div>
-
-            <div class="pt-3 flex flex-wrap gap-3">
-              <button id="svc-inquire-btn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-obsidian font-semibold text-sm hover:bg-goldLight transition-colors">
-                <span>Inquire About This Service</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </button>
-              <button id="svc-view-work-btn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border hairline text-ivory text-sm font-medium hover:border-gold/60 hover:text-gold transition-colors">
-                <span>View Matching Work</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Right: Editorial Metric, Client Proof & Tool Stack -->
-          <div class="lg:col-span-5 space-y-5">
-            <div class="rounded-xl bg-charcoal border hairline p-6">
-              <div class="flex items-center justify-between mb-4">
-                <span class="text-xs uppercase tracking-[0.18em] text-stone">Verified Benchmark</span>
-                <span id="svc-icon-box" class="w-9 h-9 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold"></span>
-              </div>
-              <p id="svc-metric-val" class="font-serif text-4xl sm:text-5xl text-gold"></p>
-              <p id="svc-metric-lbl" class="text-sm text-ivory mt-1 font-medium"></p>
-            </div>
-
-            <div class="rounded-xl bg-charcoal border hairline p-6 space-y-2">
-              <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-medium">Featured Proof</p>
-              <p id="svc-proof-title" class="font-serif text-lg text-ivory"></p>
-              <p id="svc-proof-detail" class="text-xs sm:text-sm text-stone leading-relaxed"></p>
-            </div>
-
-            <div class="rounded-xl bg-charcoal border hairline p-6">
-              <p class="text-[11px] uppercase tracking-[0.2em] text-stone mb-3">Production Stack</p>
-              <div id="svc-stack" class="flex flex-wrap gap-2"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. GROWTH PARTNER EXPANSION (On-Scope Only — WordPress & General SEO Removed) -->
-    <section id="growth" class="py-20 sm:py-28">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div>
-            <p class="text-xs uppercase tracking-[0.24em] text-gold font-medium mb-3">For Existing Retainer Clients</p>
-            <h2 class="font-serif text-3xl sm:text-5xl text-ivory leading-tight">
-              Once the creative wins, <span class="italic text-gold">we scale the engine.</span>
-            </h2>
-          </div>
-          <p class="text-sm text-stone max-w-md border-l border-gold/50 pl-4">
-            Not a bloated menu of generic services—only the focused growth extensions our team runs once your creative is converting.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <article class="rounded-2xl bg-charcoal border hairline p-7 card-hover flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-full bg-elevated border hairline flex items-center justify-center text-gold mb-5">
-                <i data-lucide="trending-up" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-serif text-xl text-ivory mb-2.5">Paid Media Management</h3>
-              <p class="text-sm text-stone leading-relaxed">Google, YouTube, Meta, and TikTok ad campaigns managed directly around the high-retention creatives we produce.</p>
-            </div>
-          </article>
-
-          <article class="rounded-2xl bg-charcoal border hairline p-7 card-hover flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-full bg-elevated border hairline flex items-center justify-center text-gold mb-5">
-                <i data-lucide="map-pin" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-serif text-xl text-ivory mb-2.5">GMB &amp; Local SEO</h3>
-              <p class="text-sm text-stone leading-relaxed">Google Business Profile optimization, local map-pack rankings, and citation consistency to capture high-intent local buyers.</p>
-            </div>
-          </article>
-
-          <article class="rounded-2xl bg-charcoal border hairline p-7 card-hover flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-full bg-elevated border hairline flex items-center justify-center text-gold mb-5">
-                <i data-lucide="share-2" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-serif text-xl text-ivory mb-2.5">Social Media Management</h3>
-              <p class="text-sm text-stone leading-relaxed">Consistent scheduling, creative repurposing, and community management once your content pipeline is live.</p>
-            </div>
-          </article>
-
-          <article class="rounded-2xl bg-charcoal border hairline p-7 card-hover flex flex-col justify-between">
-            <div>
-              <div class="w-10 h-10 rounded-full bg-elevated border hairline flex items-center justify-center text-gold mb-5">
-                <i data-lucide="headphones" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-serif text-xl text-ivory mb-2.5">E-Commerce CX Operations</h3>
-              <p class="text-sm text-stone leading-relaxed">Dedicated Shopify, Gorgias, and Zendesk support handling tickets, order tracking, and chargeback defense at 98%+ CSAT.</p>
-            </div>
-          </article>
-        </div>
+      <div class="four-col-grid">
+        <article class="grid-cell">
+          <span class="mono" style="color:var(--accent);">01 // PAID MEDIA</span>
+          <h3 class="cell-title">Paid Media Management</h3>
+          <p class="cell-text">Google, YouTube, Meta, and TikTok ad campaigns managed directly around the high-retention creatives we produce.</p>
+        </article>
+        <article class="grid-cell">
+          <span class="mono" style="color:var(--accent);">02 // LOCAL SEARCH</span>
+          <h3 class="cell-title">GMB &amp; Local SEO</h3>
+          <p class="cell-text">Google Business Profile optimization, local map-pack rankings, and citation consistency for high-intent local buyers.</p>
+        </article>
+        <article class="grid-cell">
+          <span class="mono" style="color:var(--accent);">03 // CHANNELS</span>
+          <h3 class="cell-title">Social Media Management</h3>
+          <p class="cell-text">Consistent publishing, creative repurposing, and community management once your content pipeline is live.</p>
+        </article>
+        <article class="grid-cell">
+          <span class="mono" style="color:var(--accent);">04 // RETENTION</span>
+          <h3 class="cell-title">E-Commerce CX Support</h3>
+          <p class="cell-text">Dedicated Shopify, Gorgias, and Zendesk support handling tickets, order tracking, and chargeback defense at 98%+ CSAT.</p>
+        </article>
       </div>
     </section>
 
     <!-- 06. 4-STEP PROCESS -->
-    <section id="process" class="py-20 sm:py-28 bg-charcoal border-y hairline">
-      <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-          <p class="text-xs uppercase tracking-[0.24em] text-gold font-medium mb-3">How It Works</p>
-          <h2 class="font-serif text-3xl sm:text-5xl text-ivory leading-tight">
-            A direct path from call to <span class="italic text-gold">shipped creative.</span>
+    <section id="process">
+      <div class="section-head">
+        <div>
+          <p class="mono" style="color:var(--accent); margin-bottom:10px;">04 // HOW IT WORKS</p>
+          <h2 class="display section-title">Call to Shipped Creative.</h2>
+        </div>
+        <p class="section-desc">
+          Four direct steps with founder oversight—no account-manager layers or aimless discovery decks.
+        </p>
+      </div>
+
+      <div class="four-col-grid">
+        <div class="grid-cell process-cell">
+          <span class="display" style="font-size:36px; color:var(--accent);">01</span>
+          <h3 class="cell-title">Strategy Call</h3>
+          <p class="cell-text">We audit your product, offer, and current creative to pinpoint the fastest conversion win.</p>
+        </div>
+        <div class="grid-cell process-cell">
+          <span class="display" style="font-size:36px; color:var(--accent);">02</span>
+          <h3 class="cell-title">Pilot Piece</h3>
+          <p class="cell-text">One flagship asset—a direct response video or 300 DPI print set—delivered on a fixed timeline.</p>
+        </div>
+        <div class="grid-cell process-cell">
+          <span class="display" style="font-size:36px; color:var(--accent);">03</span>
+          <h3 class="cell-title">Review &amp; Scale</h3>
+          <p class="cell-text">Once the pilot performs, we scale output and optionally layer in paid media, GMB, or CX support.</p>
+        </div>
+        <div class="grid-cell process-cell">
+          <span class="display" style="font-size:36px; color:var(--accent);">04</span>
+          <h3 class="cell-title">Ongoing Retainer</h3>
+          <p class="cell-text">A standing creative partnership with one direct point of contact and predictable turnaround.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. CONVERSION & PROJECT BRIEF -->
+    <section id="contact" class="contact-grid">
+      <div class="contact-left">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <p class="mono" style="color:var(--accent);">05 // START A BRIEF</p>
+          <h2 class="display" style="font-size:clamp(32px, 4vw, 50px); text-transform:uppercase; color:#F7F7F5;">
+            Send Your Product. We'll Tell You Exactly What to Cut First.
           </h2>
+          <p style="font-size:15px; color:rgba(247,247,245,0.72); line-height:1.65;">
+            Skip the bloated sales deck. Share a 30-second brief and get a concrete creative plan within 24 hours.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="rounded-2xl bg-obsidian border hairline p-7">
-            <span class="font-serif text-3xl text-gold/80">01</span>
-            <h3 class="font-serif text-xl text-ivory mt-4 mb-2">Strategy Call</h3>
-            <p class="text-sm text-stone leading-relaxed">We review your product, offer, and current creative to pinpoint the fastest conversion win.</p>
-          </div>
-          <div class="rounded-2xl bg-obsidian border hairline p-7">
-            <span class="font-serif text-3xl text-gold/80">02</span>
-            <h3 class="font-serif text-xl text-ivory mt-4 mb-2">Pilot Piece</h3>
-            <p class="text-sm text-stone leading-relaxed">One flagship asset—a direct response video or a 300 DPI print-grade set—delivered on a fixed timeline.</p>
-          </div>
-          <div class="rounded-2xl bg-obsidian border hairline p-7">
-            <span class="font-serif text-3xl text-gold/80">03</span>
-            <h3 class="font-serif text-xl text-ivory mt-4 mb-2">Review &amp; Scale</h3>
-            <p class="text-sm text-stone leading-relaxed">Once the pilot performs, we scale creative volume and optionally layer in paid media, GMB, or CX support.</p>
-          </div>
-          <div class="rounded-2xl bg-obsidian border hairline p-7">
-            <span class="font-serif text-3xl text-gold/80">04</span>
-            <h3 class="font-serif text-xl text-ivory mt-4 mb-2">Ongoing Retainer</h3>
-            <p class="text-sm text-stone leading-relaxed">A standing production partnership with direct founder oversight—zero account-manager bloat.</p>
-          </div>
+        <div class="contact-channels">
+          <a href="https://wa.me/message/AXRZ44TB7G77C1" target="_blank" rel="noopener noreferrer" class="channel-row mono">
+            <span>WhatsApp Direct</span>
+            <span>Open &nearr;</span>
+          </a>
+          <a href="mailto:jawadgenix@gmail.com" class="channel-row mono">
+            <span>jawadgenix@gmail.com</span>
+            <span>Email &nearr;</span>
+          </a>
+          <a href="https://www.upwork.com/freelancers/~0172b7c29990f6754f" target="_blank" rel="noopener noreferrer" class="channel-row mono">
+            <span>Upwork Top Rated Plus</span>
+            <span>Profile &nearr;</span>
+          </a>
+          <a href="https://www.linkedin.com/in/mjawadarif-designer" target="_blank" rel="noopener noreferrer" class="channel-row mono">
+            <span>LinkedIn</span>
+            <span>Connect &nearr;</span>
+          </a>
         </div>
       </div>
-    </section>
 
-    <!-- 07. CONVERSION & INTERACTIVE PROJECT BRIEF -->
-    <section id="contact" class="py-20 sm:py-28">
-      <div class="max-w-5xl mx-auto px-5 sm:px-8">
-        <div class="rounded-3xl bg-charcoal border hairline p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
-
-          <!-- Left: Pitch & Direct Channels -->
-          <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
-            <div class="space-y-4">
-              <p class="text-xs uppercase tracking-[0.24em] text-gold font-medium">Start a Conversation</p>
-              <h2 class="font-serif text-3xl sm:text-4xl text-ivory leading-tight">
-                Send your product. We'll tell you <span class="italic text-gold">exactly</span> what to cut first.
-              </h2>
-              <p class="text-sm text-stone leading-relaxed">
-                No bloated slide decks or aimless discovery calls. Share a 30-second brief and get a concrete creative plan within 24 hours.
-              </p>
+      <div class="contact-right">
+        <form id="brief-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="brief-name" class="mono">Your Name *</label>
+              <input id="brief-name" type="text" required placeholder="Alex Morgan">
             </div>
-
-            <div class="space-y-3 pt-4 border-t hairline">
-              <p class="text-[11px] uppercase tracking-[0.2em] text-stone">Or reach out directly</p>
-              <div class="grid grid-cols-2 gap-2.5">
-                <a href="https://wa.me/message/AXRZ44TB7G77C1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-elevated border hairline text-xs font-medium text-ivory hover:border-gold/60 hover:text-gold transition-colors">
-                  <i data-lucide="message-circle" class="w-4 h-4 text-gold"></i> WhatsApp
-                </a>
-                <a href="mailto:jawadgenix@gmail.com" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-elevated border hairline text-xs font-medium text-ivory hover:border-gold/60 hover:text-gold transition-colors">
-                  <i data-lucide="mail" class="w-4 h-4 text-gold"></i> Email
-                </a>
-                <a href="https://www.upwork.com/freelancers/~0172b7c29990f6754f" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-elevated border hairline text-xs font-medium text-ivory hover:border-gold/60 hover:text-gold transition-colors">
-                  <i data-lucide="briefcase" class="w-4 h-4 text-gold"></i> Upwork
-                </a>
-                <a href="https://www.linkedin.com/in/mjawadarif-designer" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-elevated border hairline text-xs font-medium text-ivory hover:border-gold/60 hover:text-gold transition-colors">
-                  <i data-lucide="linkedin" class="w-4 h-4 text-gold"></i> LinkedIn
-                </a>
-              </div>
+            <div class="field">
+              <label for="brief-brand" class="mono">Brand / Website</label>
+              <input id="brief-brand" type="text" placeholder="yourbrand.com">
             </div>
           </div>
 
-          <!-- Right: Interactive Quick Brief Builder -->
-          <div class="lg:col-span-7">
-            <form id="brief-form" class="space-y-4" novalidate>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="brief-name" class="block text-xs uppercase tracking-[0.15em] text-stone mb-1.5">Your Name *</label>
-                  <input id="brief-name" type="text" required placeholder="Alex Morgan" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline text-sm text-ivory placeholder:text-stone/50 focus:outline-none focus:border-gold">
-                </div>
-                <div>
-                  <label for="brief-brand" class="block text-xs uppercase tracking-[0.15em] text-stone mb-1.5">Brand / Website</label>
-                  <input id="brief-brand" type="text" placeholder="yourbrand.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline text-sm text-ivory placeholder:text-stone/50 focus:outline-none focus:border-gold">
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="brief-service" class="block text-xs uppercase tracking-[0.15em] text-stone mb-1.5">Primary Need</label>
-                  <select id="brief-service" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline text-sm text-ivory focus:outline-none focus:border-gold">
-                    <option value="Direct Response Video Editing">Direct Response Video Editing</option>
-                    <option value="Print-Grade Upscaling (300 DPI)">Print-Grade Upscaling (300 DPI)</option>
-                    <option value="Graphic Design & Product Creative">Graphic Design &amp; Product Creative</option>
-                    <option value="Certified Google & YouTube Ads Creative">Certified Google &amp; YouTube Ads Creative</option>
-                    <option value="Dedicated E-Commerce CX Support">Dedicated E-Commerce CX Support</option>
-                    <option value="Growth Retainer (Paid Media / GMB / Social)">Growth Retainer (Paid Media / GMB / Social)</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="brief-timeline" class="block text-xs uppercase tracking-[0.15em] text-stone mb-1.5">Target Timeline</label>
-                  <select id="brief-timeline" class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline text-sm text-ivory focus:outline-none focus:border-gold">
-                    <option value="Immediate (This Week)">Immediate (This Week)</option>
-                    <option value="Within 2–4 Weeks">Within 2–4 Weeks</option>
-                    <option value="Ongoing Monthly Retainer">Ongoing Monthly Retainer</option>
-                    <option value="Exploring Options">Exploring Options</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label for="brief-notes" class="block text-xs uppercase tracking-[0.15em] text-stone mb-1.5">Project Goal / Product Link *</label>
-                <textarea id="brief-notes" rows="3" required placeholder="Tell us about your product, target format (VSL, YouTube Shorts, 300 DPI canvas art), and goal..." class="w-full px-4 py-3 rounded-xl bg-obsidian border hairline text-sm text-ivory placeholder:text-stone/50 focus:outline-none focus:border-gold resize-none"></textarea>
-              </div>
-
-              <p id="brief-error" class="hidden text-xs text-red-400"></p>
-
-              <div class="flex flex-wrap gap-3 pt-1">
-                <button type="submit" data-channel="email" class="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold text-obsidian font-semibold text-sm hover:bg-goldLight transition-colors">
-                  <i data-lucide="send" class="w-4 h-4"></i>
-                  <span>Send Brief via Email</span>
-                </button>
-                <button type="button" id="brief-copy-btn" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border hairline text-ivory text-sm font-medium hover:border-gold/60 hover:text-gold transition-colors">
-                  <i data-lucide="copy" class="w-4 h-4"></i>
-                  <span>Copy Brief</span>
-                </button>
-              </div>
-            </form>
+          <div class="form-grid">
+            <div class="field">
+              <label for="brief-service" class="mono">Primary Need</label>
+              <select id="brief-service">
+                <option value="Direct Response Video Editing">Direct Response Video Editing</option>
+                <option value="Print-Grade Upscaling (300 DPI)">Print-Grade Upscaling (300 DPI)</option>
+                <option value="Graphic Design & Product Creative">Graphic Design &amp; Product Creative</option>
+                <option value="Certified Google & YouTube Ads Creative">Certified Google &amp; YouTube Ads Creative</option>
+                <option value="Dedicated E-Commerce CX Support">Dedicated E-Commerce CX Support</option>
+                <option value="Growth Retainer (Paid Media / GMB / Social)">Growth Retainer (Paid Media / GMB / Social)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="brief-timeline" class="mono">Target Timeline</label>
+              <select id="brief-timeline">
+                <option value="Immediate (This Week)">Immediate (This Week)</option>
+                <option value="Within 2–4 Weeks">Within 2&ndash;4 Weeks</option>
+                <option value="Ongoing Monthly Retainer">Ongoing Monthly Retainer</option>
+                <option value="Exploring Options">Exploring Options</option>
+              </select>
+            </div>
           </div>
-        </div>
+
+          <div class="field" style="margin-bottom:18px;">
+            <label for="brief-notes" class="mono">Project Goal / Product Link *</label>
+            <textarea id="brief-notes" required placeholder="Tell us about your product, target format (VSL, YouTube Shorts, 300 DPI canvas art), and goal..."></textarea>
+          </div>
+
+          <p id="brief-error" class="form-error mono"></p>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-solid mono">Send Brief via Email &rarr;</button>
+            <button type="button" id="brief-copy-btn" class="btn-outline mono">Copy Brief</button>
+          </div>
+        </form>
       </div>
     </section>
+
+    <!-- Footer -->
+    <footer class="site-footer mono">
+      <span>GENIX STUDIOS &copy; 2026 &mdash; ALL RIGHTS RESERVED</span>
+      <span>LED BY JAWAD ARIF // ISLAMABAD, PAKISTAN</span>
+    </footer>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t hairline bg-obsidian py-10">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone">
-      <div class="flex items-baseline gap-2">
-        <span class="font-serif text-lg text-ivory font-semibold">GENIX<span class="text-gold">.</span></span>
-        <span class="uppercase tracking-[0.24em] text-[10px] text-gold">Studios</span>
-        <span class="ml-3 text-stone/70">&copy; 2026 Genix Studios. All rights reserved.</span>
-      </div>
-      <p>Led by Jawad Arif · Islamabad, Pakistan</p>
-    </div>
-  </footer>
-
-  <!-- Cinema Lightbox Modal for Portfolio Playback -->
-  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-obsidian/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="w-full max-w-4xl rounded-2xl bg-charcoal border hairline overflow-hidden shadow-2xl">
-      <div class="px-5 py-4 border-b hairline flex items-center justify-between gap-4">
-        <div class="min-w-0">
-          <p id="lightbox-cat" class="text-[11px] uppercase tracking-[0.2em] text-gold font-medium"></p>
-          <h3 id="lightbox-title" class="font-serif text-lg sm:text-xl text-ivory truncate"></h3>
+  <!-- Cinema Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <p id="lightbox-cat" class="mono" style="color:var(--accent);"></p>
+          <h3 id="lightbox-title" style="font-family:var(--font-display); font-size:20px; font-weight:700;"></h3>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <a id="lightbox-drive-link" href="#portfolio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border hairline text-xs text-ivory hover:border-gold/60 hover:text-gold transition-colors">
-            <span>Open Full File</span>
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
-          <button id="lightbox-close" type="button" class="w-9 h-9 rounded-full bg-elevated border hairline flex items-center justify-center text-ivory hover:border-gold/60 hover:text-gold transition-colors" aria-label="Close preview">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a id="lightbox-drive-link" href="#portfolio" target="_blank" rel="noopener noreferrer" class="btn-outline mono" style="padding:8px 14px;">Open Full File &nearr;</a>
+          <button id="lightbox-close" type="button" class="modal-close mono" aria-label="Close preview">Close &times;</button>
         </div>
       </div>
-      <div id="lightbox-body" class="aspect-video w-full bg-obsidian relative flex items-center justify-center"></div>
-      <div class="px-5 py-3.5 border-t hairline bg-obsidian/60 flex flex-wrap items-center justify-between gap-2 text-xs text-stone">
-        <span id="lightbox-meta"></span>
-        <a href="#contact" id="lightbox-cta" class="text-gold hover:text-goldLight font-medium">Request a similar asset &rarr;</a>
+      <div id="lightbox-body" class="modal-stage"></div>
+      <div class="modal-foot mono">
+        <span id="lightbox-meta" style="color:var(--muted);"></span>
+        <a href="#contact" id="lightbox-cta" style="color:var(--accent); font-weight:600;">Request a similar asset &rarr;</a>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-xl bg-elevated border border-gold/50 text-sm text-ivory shadow-2xl flex items-center gap-2.5" role="status" aria-live="polite">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold shrink-0"></i>
-    <span id="toast-msg"></span>
-  </div>
+  <!-- Toast -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
-
-      // 1. Sticky Navbar Scroll State
-      const header = document.getElementById('site-header');
-      const onScroll = () => {
-        if (window.scrollY > 24) {
-          header.classList.add('nav-scrolled');
-        } else {
-          header.classList.remove('nav-scrolled');
-        }
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      // 2. Mobile Menu Toggle
+      // Mobile Navigation Drawer
       const mobileBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileDrawer = document.getElementById('mobile-drawer');
       mobileBtn.addEventListener('click', () => {
-        const isOpen = !mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden');
-        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(isOpen));
+        mobileBtn.textContent = isOpen ? 'Close' : 'Menu';
       });
-      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      document.querySelectorAll('.mobile-link').forEach((link) => {
         link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
+          mobileDrawer.classList.remove('open');
           mobileBtn.setAttribute('aria-expanded', 'false');
+          mobileBtn.textContent = 'Menu';
         });
       });
 
-      // Portrait fallback if offline
+      // Portrait graceful fallback if offline
       const portraitImg = document.getElementById('founder-portrait');
       portraitImg.addEventListener('error', () => {
         portraitImg.style.display = 'none';
       });
 
-      // 3. Consolidated Portfolio Dataset (All Verified Google Drive IDs Preserved)
+      // Consolidated Portfolio Dataset (All Verified Google Drive IDs Preserved)
       const portfolioItems = [
         // Track 1: DR Video & Paid Ads
         { track: 'DR Video & Paid Ads', badge: 'Direct Response', title: 'High-Retention DR Ad Cut #01', meta: '3-Sec Hook · Paid Social & YouTube', id: '1mEUHmbtB3_7zFl7aPf9NCpexqIOcInrX', type: 'video' },
@@ -719,7 +1402,7 @@
         { track: 'AI Video & UGC', badge: 'AI Video', title: 'Cinematic AI Video Production #05', meta: 'Visual Concepting · AI Pipeline', id: '1fLGWR6s-Xu2NohSFjL8MvgeygBg_qowA', type: 'video' },
         { track: 'AI Video & UGC', badge: 'AI Video', title: 'Cinematic AI Video Production #06', meta: 'Brand Film Concept · Smooth Motion', id: '1W7cTdws9_keeboMHQNrjXDvOh7pFo88V', type: 'video' },
 
-        // Track 3: Print-Grade Upscaling (300 DPI)
+        // Track 3: Print-Grade Upscaling
         { track: 'Print-Grade Upscaling', badge: 'After · 300 DPI', title: 'Museum-Grade Canvas Upscale #01 (After)', meta: 'Lossless 4x–16x Enlargement · Print Ready', id: '17Ku0VkT6SiC_07Ts9CFOUWYBRwVTBSf4', type: 'image' },
         { track: 'Print-Grade Upscaling', badge: 'Before · Source', title: 'Low-Resolution Input #01 (Before)', meta: 'Original Unprocessed Source File', id: '1FGHxNMj0SjQyJpBTRMdPAoheoT35Ys10', type: 'image' },
         { track: 'Print-Grade Upscaling', badge: 'After · 300 DPI', title: 'Fine-Art Detail Restoration #02 (After)', meta: 'CMYK Separation · Texture Fidelity', id: '1jp1L4BD0sgZ4WolQKrL8XircPjcV22Ng', type: 'image' },
@@ -776,7 +1459,7 @@
       ];
 
       let activeTrack = tracks[0];
-      let showAllInTrack = false;
+      let showAll = false;
 
       const filtersEl = document.getElementById('portfolio-filters');
       const gridEl = document.getElementById('portfolio-grid');
@@ -790,15 +1473,11 @@
           btn.type = 'button';
           btn.setAttribute('role', 'tab');
           btn.setAttribute('aria-selected', String(track === activeTrack));
-          btn.className = `px-4 py-2.5 rounded-full border text-xs sm:text-sm font-medium transition-colors inline-flex items-center gap-2 ${
-            track === activeTrack
-              ? 'tab-pill-active'
-              : 'bg-charcoal hairline text-stone hover:text-ivory hover:border-gold/50'
-          }`;
-          btn.innerHTML = `<span>${track}</span><span class="text-[11px] opacity-75">(${count})</span>`;
+          btn.className = `filter-tab mono ${track === activeTrack ? 'active' : ''}`;
+          btn.innerHTML = `<span>${track}</span><span class="tab-count">[${count}]</span>`;
           btn.addEventListener('click', () => {
             activeTrack = track;
-            showAllInTrack = false;
+            showAll = false;
             renderFilters();
             renderPortfolio();
           });
@@ -808,75 +1487,61 @@
 
       function renderPortfolio() {
         const items = portfolioItems.filter((item) => item.track === activeTrack);
-        const visible = showAllInTrack ? items : items.slice(0, 6);
+        const visible = showAll ? items : items.slice(0, 5);
         gridEl.innerHTML = '';
 
-        visible.forEach((item) => {
+        visible.forEach((item, idx) => {
           const thumbUrl = `https://drive.google.com/thumbnail?id=${item.id}&sz=w800`;
           const card = document.createElement('article');
-          card.className = 'group rounded-2xl bg-charcoal border hairline overflow-hidden card-hover cursor-pointer flex flex-col fade-in';
+          card.className = `work-card ${idx === 0 ? 'featured' : ''}`;
           card.setAttribute('tabindex', '0');
           card.setAttribute('role', 'button');
           card.setAttribute('aria-label', `Preview ${item.title}`);
 
           card.innerHTML = `
-            <div class="relative aspect-video bg-elevated overflow-hidden">
-              <img
-                src="${thumbUrl}"
-                alt="${item.title}"
-                loading="lazy"
-                width="800"
-                height="450"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              >
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent"></div>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border hairline text-[11px] uppercase tracking-[0.12em] text-gold font-medium">
-                ${item.badge}
-              </span>
-              <span class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-obsidian/85 border border-gold/50 flex items-center justify-center text-ivory group-hover:bg-gold group-hover:text-obsidian transition-colors">
-                <i data-lucide="${item.type === 'video' ? 'play' : 'maximize-2'}" class="w-4 h-4 ${item.type === 'video' ? 'fill-current' : ''}"></i>
-              </span>
+            <div class="work-media">
+              <img src="${thumbUrl}" alt="${item.title}" loading="lazy" width="800" height="450">
+              <span class="work-tag mono">${String(idx + 1).padStart(2, '0')} // ${item.badge}</span>
+              <span class="work-play">${item.type === 'video' ? '&#9654;' : '&#8599;'}</span>
             </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="font-serif text-lg text-ivory group-hover:text-gold transition-colors">${item.title}</h3>
-                <p class="text-xs text-stone mt-1">${item.meta}</p>
-              </div>
+            <div class="work-body">
+              <h3 class="work-title">${item.title}</h3>
+              <p class="work-meta">${item.meta}</p>
             </div>
           `;
 
-          const openHandler = () => openLightbox(item);
-          card.addEventListener('click', openHandler);
+          const open = () => openLightbox(item);
+          card.addEventListener('click', open);
           card.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              openHandler();
+              open();
             }
           });
           gridEl.appendChild(card);
         });
 
         paginationEl.innerHTML = '';
-        if (items.length > 6) {
-          const toggleBtn = document.createElement('button');
-          toggleBtn.type = 'button';
-          toggleBtn.className = 'inline-flex items-center gap-2 px-6 py-3 rounded-full border hairline bg-charcoal text-xs uppercase tracking-[0.16em] text-ivory hover:border-gold/60 hover:text-gold transition-colors';
-          toggleBtn.textContent = showAllInTrack
+        if (items.length > 5) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-outline mono';
+          btn.textContent = showAll
             ? `Show Fewer ${activeTrack} Works`
             : `View All ${items.length} ${activeTrack} Works`;
-          toggleBtn.addEventListener('click', () => {
-            showAllInTrack = !showAllInTrack;
+          btn.addEventListener('click', () => {
+            showAll = !showAll;
             renderPortfolio();
           });
-          paginationEl.appendChild(toggleBtn);
+          paginationEl.appendChild(btn);
+        } else {
+          paginationEl.style.display = 'none';
+          return;
         }
-
-        if (window.lucide) {
-          window.lucide.createIcons();
-        }
+        paginationEl.style.display = 'flex';
       }
 
-      // 4. Cinema Lightbox Modal
+      // Cinema Lightbox Modal
       const modal = document.getElementById('lightbox-modal');
       const modalCat = document.getElementById('lightbox-cat');
       const modalTitle = document.getElementById('lightbox-title');
@@ -887,26 +1552,18 @@
       const modalCta = document.getElementById('lightbox-cta');
 
       function openLightbox(item) {
-        modalCat.textContent = `${item.track} · ${item.badge}`;
+        modalCat.textContent = `${item.track} // ${item.badge}`;
         modalTitle.textContent = item.title;
         modalMeta.textContent = item.meta;
         modalDriveLink.href = `https://drive.google.com/file/d/${item.id}/view?usp=sharing`;
-        modalBody.innerHTML = `
-          <iframe
-            src="https://drive.google.com/file/d/${item.id}/preview"
-            title="${item.title}"
-            class="w-full h-full border-0"
-            allow="autoplay; fullscreen"
-            allowfullscreen
-          ></iframe>
-        `;
-        modal.classList.remove('hidden');
+        modalBody.innerHTML = `<iframe src="https://drive.google.com/file/d/${item.id}/preview" title="${item.title}" style="width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        modal.classList.add('open');
         document.body.style.overflow = 'hidden';
         modalClose.focus();
       }
 
       function closeLightbox() {
-        modal.classList.add('hidden');
+        modal.classList.remove('open');
         modalBody.innerHTML = '';
         document.body.style.overflow = '';
       }
@@ -917,36 +1574,31 @@
         if (e.target === modal) closeLightbox();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-          closeLightbox();
-        }
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeLightbox();
       });
 
-      // Hero Quick-Play Featured Ad Button
       document.getElementById('hero-play-reel').addEventListener('click', () => {
         openLightbox(portfolioItems[0]);
       });
 
-      // 5. Unified Core Capabilities (Merging Google Ads into Pillar 04)
+      // Unified Core Capabilities Ledger
       const services = [
         {
           num: '01',
-          short: 'DR Video',
-          icon: 'clapperboard',
-          badge: '01 / Direct Response Video',
-          proofBadge: 'Verified Retention Track Record',
+          short: 'Direct Response Video',
+          badge: '01 // DIRECT RESPONSE VIDEO',
           title: 'Direct Response Video Editing',
           desc: 'High-retention Video Sales Letters (VSLs), paid ad creatives, talking-head edits, and 2D motion graphics cut around AIDA and PAS frameworks for measurable sales velocity.',
           deliverables: [
             'Hook-first 3-second retention engineering',
             'Multi-format ad variations (9:16, 1:1, 16:9)',
             'Custom sound design & kinetic captions',
-            'Pacing & B-roll injection to eliminate drop-off',
-            'Fast iterative split-testing cuts for media buyers'
+            'B-roll injection to eliminate drop-off',
+            'Fast iterative split-testing cuts'
           ],
           metricVal: '85%+',
           metricLbl: '3-Second Hook Retention',
-          proofTitle: 'Revive IV Lounge Spec Ad',
+          proofTitle: 'PROOF // REVIVE IV LOUNGE SPEC AD',
           proofDetail: '60-second direct response spec ad combining AI voiceover and Premiere Pro motion pacing with 85%+ initial hook retention.',
           stack: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'CapCut', 'Sound Design'],
           matchingTrack: 'DR Video & Paid Ads',
@@ -954,22 +1606,20 @@
         },
         {
           num: '02',
-          short: 'Print Art',
-          icon: 'image',
-          badge: '02 / 300 DPI Print Upscaling',
-          proofBadge: 'Museum-Grade Output',
+          short: 'Print-Grade Upscaling',
+          badge: '02 // 300 DPI PRINT UPSCALING',
           title: 'Print-Grade Upscaling & Restoration',
-          desc: 'Specialized lossless image enlargement, artifact recovery, and CMYK color separation. We turn low-resolution or AI-generated artwork into crisp 300–600 DPI files ready for fine-art canvases and retail walls.',
+          desc: 'Lossless 4x–16x image enlargement, artifact recovery, and CMYK separation. Low-res or AI artwork converted into 300–600 DPI files ready for fine-art canvases and retail walls.',
           deliverables: [
-            'Lossless 4x–16x enlargement & edge sharpening',
-            'Museum-grade 300–600 DPI CMYK / RGB preparation',
-            'Scratch, noise, and compression artifact recovery',
-            'Photoshop batch automation pipelines for large catalogs',
-            'Fine-art canvas texture & wrap-edge fidelity'
+            'Lossless 4x–16x enlargement & sharpening',
+            'Museum-grade 300–600 DPI CMYK / RGB files',
+            'Scratch, noise, and artifact recovery',
+            'Photoshop batch automation pipelines',
+            'Fine-art canvas wrap-edge fidelity'
           ],
           metricVal: '300 DPI',
           metricLbl: 'Large-Format Print Standard',
-          proofTitle: 'Crib of Art (Netherlands)',
+          proofTitle: 'PROOF // CRIB OF ART (NETHERLANDS)',
           proofDetail: 'Ongoing large-format wall decor and fine-art canvas upscaling retainer delivering print-ready master files at 300 DPI.',
           stack: ['Adobe Photoshop', 'Custom Upscaling', 'CMYK Separation', 'ExtendScript Batch'],
           matchingTrack: 'Print-Grade Upscaling',
@@ -978,214 +1628,174 @@
         {
           num: '03',
           short: 'Product Creative',
-          icon: 'sparkles',
-          badge: '03 / Graphic & Product Creative',
-          proofBadge: 'High-CTR Visual Systems',
-          title: 'Graphic Design & E-Commerce Product Shoots',
-          desc: 'Conversion-led static ad sets, hyper-realistic AI lifestyle product shoots, and cohesive brand visuals designed to elevate perceived value and lift click-through rates.',
+          badge: '03 // GRAPHIC & PRODUCT CREATIVE',
+          title: 'Graphic Design & E-Commerce Shoots',
+          desc: 'Conversion-led static ad sets, hyper-realistic AI lifestyle product shoots, and storefront retouching built to elevate perceived value and lift click-through rates.',
           deliverables: [
             'High-converting static & carousel ad sets',
             'Hyper-realistic AI lifestyle product staging',
-            'Clean e-commerce PDP photography retouching',
+            'Clean e-commerce PDP photo retouching',
             'Thumb-stopping social visual systems',
-            'Ready-to-launch creative packs for media buyers'
+            'Ready-to-launch packs for media buyers'
           ],
-          metricVal: '2.8x',
+          metricVal: '2.8X',
           metricLbl: 'Average Creative CTR Lift',
-          proofTitle: 'Luxury Beauty & E-Commerce Brands',
-          proofDetail: 'Full visual refresh and AI-assisted product shoot suites replacing expensive studio reshoots for scaling storefronts.',
+          proofTitle: 'PROOF // LUXURY BEAUTY & E-COMMERCE',
+          proofDetail: 'Full visual refresh and AI-assisted product shoot suites replacing costly studio reshoots for scaling storefronts.',
           stack: ['Photoshop', 'Illustrator', 'AI Product Imaging', 'Color Grading'],
           matchingTrack: 'E-Commerce Visuals',
           briefOption: 'Graphic Design & Product Creative'
         },
         {
           num: '04',
-          short: 'Google Ads',
-          icon: 'badge-check',
-          badge: '04 / Certified Google & YouTube Ads',
-          proofBadge: 'Google Ads Creative Certified',
+          short: 'Google & YouTube Ads',
+          badge: '04 // CERTIFIED GOOGLE & YOUTUBE ADS',
           title: 'Certified Google & YouTube Ads Creative',
-          desc: 'Video and responsive display suites engineered specifically for Google bidding algorithms—matching landscape, square, and vertical ratios for YouTube In-Stream, Shorts, and Performance Max.',
+          desc: 'Video and responsive display suites built specifically for Google bidding algorithms—matching landscape, square, and vertical ratios for YouTube In-Stream, Shorts, and Performance Max.',
           deliverables: [
-            'Skippable & non-skippable YouTube In-Stream ads',
-            'Complete Performance Max video & image asset suites',
-            'Vertical YouTube Shorts & 6-second Bumper ads',
-            'High-CTR responsive display & static banner sets',
-            '100% Google Ads policy compliance & Quality Score focus'
+            'Skippable & non-skippable YouTube In-Stream',
+            'Performance Max video & image asset suites',
+            'Vertical YouTube Shorts & 6-sec Bumpers',
+            'High-CTR responsive display banner sets',
+            '100% Google Ads policy compliance'
           ],
           metricVal: '100%',
           metricLbl: 'Google Policy Compliance',
-          proofTitle: 'YouTube In-Stream & PMax Suites',
-          proofDetail: 'Algorithm-aligned multi-ratio ad creative built to lower Cost-Per-Click (CPC) and maximize paid account reach.',
+          proofTitle: 'PROOF // YOUTUBE IN-STREAM & PMAX SUITES',
+          proofDetail: 'Algorithm-aligned multi-ratio ad creative built to lower Cost-Per-Click (CPC) and maximize Quality Score.',
           stack: ['Google Ads Certified', 'YouTube Shorts', 'Performance Max', 'Display Banners'],
           matchingTrack: 'DR Video & Paid Ads',
           briefOption: 'Certified Google & YouTube Ads Creative'
         },
         {
           num: '05',
-          short: 'CX Support',
-          icon: 'headphones',
-          badge: '05 / E-Commerce CX Operations',
-          proofBadge: '98%+ CSAT Resolution',
+          short: 'E-Commerce CX Support',
+          badge: '05 // E-COMMERCE CX OPERATIONS',
           title: 'Dedicated Customer Service Operations',
-          desc: 'High-touch omnichannel support for scaling Shopify and e-commerce brands. We manage live chat, email tickets, returns, and dispute defense so founders stay focused on growth.',
+          desc: 'High-touch omnichannel support for scaling Shopify and e-commerce stores. Live chat, email ticketing, order tracking, returns, and dispute defense managed cleanly.',
           deliverables: [
             'Coverage-based live chat & email ticketing',
-            'Deep Shopify, Gorgias, and Zendesk integration',
-            'Order tracking, returns & chargeback mitigation',
+            'Shopify, Gorgias, and Zendesk integration',
+            'Order tracking, returns & dispute defense',
             'SOP documentation & macro architecture',
             'Proactive VIP retention & review recovery'
           ],
           metricVal: '98%+',
           metricLbl: 'Customer Satisfaction (CSAT)',
-          proofTitle: '7-Figure Shopify Storefronts',
-          proofDetail: 'End-to-end ticket resolution and chargeback defense keeping customer satisfaction above 98% across high-volume sales cycles.',
+          proofTitle: 'PROOF // 7-FIGURE SHOPIFY STOREFRONTS',
+          proofDetail: 'End-to-end ticket resolution and chargeback defense keeping customer satisfaction above 98% across peak sales cycles.',
           stack: ['Shopify CX', 'Gorgias', 'Zendesk', 'Live Chat', 'Dispute Defense'],
           matchingTrack: 'E-Commerce Visuals',
           briefOption: 'Dedicated E-Commerce CX Support'
         }
       ];
 
-      let activeServiceIdx = 0;
-      const serviceTabsEl = document.getElementById('service-tabs');
-      const servicePanelEl = document.getElementById('service-panel');
+      let activeSvc = 0;
+      const capListEl = document.getElementById('cap-list');
 
-      function renderServiceTabs() {
-        serviceTabsEl.innerHTML = '';
+      function renderCapList() {
+        capListEl.innerHTML = '';
         services.forEach((svc, idx) => {
-          const isActive = idx === activeServiceIdx;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', String(isActive));
-          btn.className = `px-4 py-3.5 rounded-xl border text-left transition-all flex items-center gap-3 ${
-            isActive
-              ? 'bg-obsidian border-gold text-ivory shadow-lg'
-              : 'bg-obsidian/40 hairline text-stone hover:text-ivory hover:border-gold/40'
-          }`;
+          btn.setAttribute('aria-selected', String(idx === activeSvc));
+          btn.className = `cap-row-btn ${idx === activeSvc ? 'active' : ''}`;
           btn.innerHTML = `
-            <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${isActive ? 'bg-gold text-obsidian' : 'bg-elevated text-gold'}">
-              <i data-lucide="${svc.icon}" class="w-4 h-4"></i>
-            </span>
-            <span class="min-w-0">
-              <span class="block text-[10px] uppercase tracking-[0.18em] ${isActive ? 'text-gold' : 'text-stone'}">${svc.num}</span>
-              <span class="block text-xs sm:text-sm font-medium truncate">${svc.short}</span>
-            </span>
+            <div>
+              <span class="mono cap-num" style="color:${idx === activeSvc ? 'var(--accent)' : 'var(--muted)'};">${svc.num} // DISCIPLINE</span>
+              <span class="cap-row-name">${svc.short}</span>
+            </div>
+            <span class="mono">${idx === activeSvc ? '&rarr;' : '+'}</span>
           `;
           btn.addEventListener('click', () => {
-            activeServiceIdx = idx;
-            renderServiceTabs();
-            renderServicePanel();
+            activeSvc = idx;
+            renderCapList();
+            renderCapDetail();
           });
-          serviceTabsEl.appendChild(btn);
+          capListEl.appendChild(btn);
         });
-        if (window.lucide) window.lucide.createIcons();
       }
 
-      function renderServicePanel() {
-        const svc = services[activeServiceIdx];
-        document.getElementById('svc-num-pill').textContent = svc.badge;
-        document.getElementById('svc-proof-badge').textContent = svc.proofBadge;
-        document.getElementById('svc-title').textContent = svc.title;
-        document.getElementById('svc-desc').textContent = svc.desc;
-        document.getElementById('svc-metric-val').textContent = svc.metricVal;
-        document.getElementById('svc-metric-lbl').textContent = svc.metricLbl;
-        document.getElementById('svc-proof-title').textContent = svc.proofTitle;
-        document.getElementById('svc-proof-detail').textContent = svc.proofDetail;
+      function renderCapDetail() {
+        const svc = services[activeSvc];
+        document.getElementById('cap-badge').textContent = svc.badge;
+        document.getElementById('cap-title').textContent = svc.title;
+        document.getElementById('cap-desc').textContent = svc.desc;
+        document.getElementById('cap-metric-val').textContent = svc.metricVal;
+        document.getElementById('cap-metric-lbl').textContent = svc.metricLbl;
+        document.getElementById('cap-proof-title').textContent = svc.proofTitle;
+        document.getElementById('cap-proof-detail').textContent = svc.proofDetail;
 
-        document.getElementById('svc-icon-box').innerHTML = `<i data-lucide="${svc.icon}" class="w-4 h-4"></i>`;
-
-        const delivEl = document.getElementById('svc-deliverables');
-        delivEl.innerHTML = svc.deliverables
-          .map((d) => `<li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i><span>${d}</span></li>`)
+        document.getElementById('cap-deliverables').innerHTML = svc.deliverables
+          .map((d) => `<li>${d}</li>`)
           .join('');
-
-        const stackEl = document.getElementById('svc-stack');
-        stackEl.innerHTML = svc.stack
-          .map((t) => `<span class="px-3 py-1 rounded-full bg-obsidian border hairline text-xs text-ivory/85">${t}</span>`)
+        document.getElementById('cap-stack').innerHTML = svc.stack
+          .map((t) => `<span class="stack-tag mono">${t}</span>`)
           .join('');
-
-        servicePanelEl.classList.remove('fade-in');
-        void servicePanelEl.offsetWidth;
-        servicePanelEl.classList.add('fade-in');
-
-        if (window.lucide) window.lucide.createIcons();
       }
 
-      // Service CTA Buttons: Sync directly with Contact Brief & Portfolio Tabs
-      document.getElementById('svc-inquire-btn').addEventListener('click', () => {
-        const svc = services[activeServiceIdx];
-        const select = document.getElementById('brief-service');
-        select.value = svc.briefOption;
+      document.getElementById('cap-inquire-btn').addEventListener('click', () => {
+        const svc = services[activeSvc];
+        document.getElementById('brief-service').value = svc.briefOption;
         document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        showToast(`Pre-selected "${svc.short}" in your project brief.`);
+        showToast(`Pre-selected "${svc.short}" in project brief`);
       });
 
-      document.getElementById('svc-view-work-btn').addEventListener('click', () => {
-        const svc = services[activeServiceIdx];
+      document.getElementById('cap-work-btn').addEventListener('click', () => {
+        const svc = services[activeSvc];
         activeTrack = svc.matchingTrack;
-        showAllInTrack = false;
+        showAll = false;
         renderFilters();
         renderPortfolio();
         document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
       });
 
-      // 6. Interactive Project Brief Form & Toast
+      // Project Brief Form + Toast
       const briefForm = document.getElementById('brief-form');
       const briefError = document.getElementById('brief-error');
       const briefCopyBtn = document.getElementById('brief-copy-btn');
       const toastEl = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-msg');
       let toastTimer = null;
 
-      function showToast(message) {
-        toastMsg.textContent = message;
-        toastEl.classList.remove('hidden');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.add('hidden');
-        }, 3600);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
       }
 
-      function buildBriefText() {
+      function getBrief() {
         const name = document.getElementById('brief-name').value.trim();
         const brand = document.getElementById('brief-brand').value.trim() || 'Not provided';
         const service = document.getElementById('brief-service').value;
         const timeline = document.getElementById('brief-timeline').value;
         const notes = document.getElementById('brief-notes').value.trim();
-        return {
-          name,
-          brand,
-          service,
-          timeline,
-          notes,
-          body: `Hi Jawad,\n\nName: ${name}\nBrand / Website: ${brand}\nService Interest: ${service}\nTimeline: ${timeline}\n\nProject Brief:\n${notes}\n`
-        };
-      }
-
-      function validateBrief() {
-        const data = buildBriefText();
-        if (!data.name || !data.notes) {
-          briefError.textContent = 'Please enter your name and a short note about your project.';
-          briefError.classList.remove('hidden');
+        if (!name || !notes) {
+          briefError.textContent = 'Please enter your name and a brief description of your project.';
+          briefError.classList.add('show');
           return null;
         }
-        briefError.classList.add('hidden');
-        return data;
+        briefError.classList.remove('show');
+        return {
+          name,
+          service,
+          body: `Hi Jawad,\n\nName: ${name}\nBrand / Website: ${brand}\nPrimary Need: ${service}\nTimeline: ${timeline}\n\nProject Brief:\n${notes}\n`
+        };
       }
 
       briefForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const data = validateBrief();
+        const data = getBrief();
         if (!data) return;
         const subject = encodeURIComponent(`Genix Studios Inquiry — ${data.service} (${data.name})`);
         const body = encodeURIComponent(data.body);
         window.open(`mailto:jawadgenix@gmail.com?subject=${subject}&body=${body}`, '_blank', 'noopener,noreferrer');
-        showToast('Opening your email app with the pre-filled brief.');
+        showToast('Opening email client with your pre-filled brief');
       });
 
       briefCopyBtn.addEventListener('click', async () => {
-        const data = validateBrief();
+        const data = getBrief();
         if (!data) return;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1198,17 +1808,17 @@
             document.execCommand('copy');
             document.body.removeChild(ta);
           }
-          showToast('Project brief copied to clipboard.');
+          showToast('Project brief copied to clipboard');
         } catch {
-          showToast('Could not copy automatically — please use Send Brief via Email.');
+          showToast('Copy unavailable — use Send Brief via Email');
         }
       });
 
-      // Initial Renders
+      // Init
       renderFilters();
       renderPortfolio();
-      renderServiceTabs();
-      renderServicePanel();
+      renderCapList();
+      renderCapDetail();
     });
   </script>
 </body>
