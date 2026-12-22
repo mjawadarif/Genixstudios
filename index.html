@@ -1230,7 +1230,7 @@
       </div>
 
       <div id="portfolio-filters" class="filter-strip" role="tablist" aria-label="Portfolio Tracks"></div>
-      <div id="portfolio-grid" class="work-grid"></div>
+      <div id="portfolio-grid" class="work-grid" role="tabpanel" aria-label="Selected Works Gallery"></div>
       <div id="portfolio-pagination" class="work-footer"></div>
     </section>
 
@@ -1499,12 +1499,13 @@
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="site-footer mono">
-      <span>GENIX STUDIOS &copy; 2026 &mdash; ALL RIGHTS RESERVED</span>
-      <span>LED BY JAWAD ARIF // ISLAMABAD, PAKISTAN</span>
-    </footer>
   </main>
+
+  <!-- Top-Level Footer Landmark (outside <main> for strict accessibility tree) -->
+  <footer class="wrap site-footer mono">
+    <span>GENIX STUDIOS &copy; 2026 &mdash; ALL RIGHTS RESERVED</span>
+    <span>LED BY JAWAD ARIF // ISLAMABAD, PAKISTAN</span>
+  </footer>
 
   <!-- Cinema Lightbox Modal -->
   <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
@@ -1654,6 +1655,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-controls', 'portfolio-grid');
           btn.setAttribute('aria-selected', String(track === activeTrack));
           btn.className = `filter-tab mono ${track === activeTrack ? 'active' : ''}`;
           btn.innerHTML = `<span>${track}</span><span class="tab-count">[${count}]</span>`;
@@ -1676,15 +1678,12 @@
           const thumbUrl = `https://drive.google.com/thumbnail?id=${item.id}&sz=w800`;
           const card = document.createElement('article');
           card.className = `work-card ${idx === 0 ? 'featured' : ''}`;
-          card.setAttribute('tabindex', '0');
-          card.setAttribute('role', 'button');
-          card.setAttribute('aria-label', `Preview ${item.title}`);
 
           card.innerHTML = `
             <div class="work-media">
               <img src="${thumbUrl}" alt="${item.title}" loading="lazy" width="800" height="450">
               <span class="work-tag mono">${String(idx + 1).padStart(2, '0')} // ${item.badge}</span>
-              <span class="work-play">${item.type === 'video' ? '&#9654;' : '&#8599;'}</span>
+              <button type="button" class="work-play" aria-label="Preview ${item.title}">${item.type === 'video' ? '&#9654;' : '&#8599;'}</button>
             </div>
             <div class="work-body">
               <h3 class="work-title">${item.title}</h3>
@@ -1694,12 +1693,6 @@
 
           const open = () => openLightbox(item);
           card.addEventListener('click', open);
-          card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              open();
-            }
-          });
           gridEl.appendChild(card);
         });
 
@@ -1880,7 +1873,9 @@
         services.forEach((svc, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
+          btn.id = `cap-tab-${idx}`;
           btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-controls', 'cap-detail');
           btn.setAttribute('aria-selected', String(idx === activeSvc));
           btn.className = `cap-row-btn ${idx === activeSvc ? 'active' : ''}`;
           btn.innerHTML = `
@@ -1901,6 +1896,7 @@
 
       function renderCapDetail() {
         const svc = services[activeSvc];
+        document.getElementById('cap-detail').setAttribute('aria-labelledby', `cap-tab-${activeSvc}`);
         document.getElementById('cap-badge').textContent = svc.badge;
         document.getElementById('cap-title').textContent = svc.title;
         document.getElementById('cap-desc').textContent = svc.desc;
