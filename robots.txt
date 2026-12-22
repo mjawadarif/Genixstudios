@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
 
+# Explicitly allow AI Answer Engine search crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://mjawadarif.github.io/Genixstudios/sitemap.xml
